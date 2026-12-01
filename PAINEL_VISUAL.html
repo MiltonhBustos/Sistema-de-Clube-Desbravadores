@@ -1,0 +1,3681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plataforma Oficial de Gestão de Especialidades, Classes e Cartão Virtual do Clube de Desbravadores">
+  <title>Plataforma do Clube de Desbravadores - Especialidades, Classes e Cartão Virtual</title>
+  <style>
+    :root {
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-800: #1e40af;
+      --emerald-50: #ecfdf5;
+      --emerald-100: #d1fae5;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --amber-50: #fffbeb;
+      --amber-100: #fef3c7;
+      --amber-600: #d97706;
+      --amber-700: #b45309;
+      --rose-50: #fff1f2;
+      --rose-100: #ffe4e6;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+      --purple-50: #f5f3ff;
+      --purple-100: #ede9fe;
+      --purple-600: #7c3aed;
+      --purple-700: #6d28d9;
+      --white: #ffffff;
+      --radius: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px -1px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.1), 0 2px 4px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--slate-50);
+      color: var(--slate-900);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue-600) !important;
+      outline-offset: 2px !important;
+    }
+
+    .svg-icon {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .svg-icon-lg { width: 20px; height: 20px; }
+    .svg-icon-xl { width: 28px; height: 28px; }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       TELA DE AUTENTICAÇÃO (LOGIN E CADASTRO DE DESBRAVADOR)
+       ========================================================================= */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: linear-gradient(180deg, var(--slate-900) 0%, #172554 100%);
+    }
+    .auth-card {
+      background: var(--white);
+      width: 100%;
+      max-width: 480px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+    }
+    .auth-header {
+      background: var(--slate-900);
+      color: var(--white);
+      padding: 28px 28px 22px;
+      border-bottom: 3px solid var(--amber-600);
+    }
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .auth-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fbbf24;
+    }
+    .auth-header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .auth-header p {
+      font-size: 0.84rem;
+      color: var(--slate-300);
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .auth-tab {
+      padding: 13px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: none;
+    }
+    .auth-tab:hover { color: var(--slate-900); background: var(--slate-50); }
+    .auth-tab.active {
+      color: var(--blue-700);
+      background: var(--white);
+      border-bottom-color: var(--blue-600);
+    }
+    .auth-body {
+      padding: 24px 28px 28px;
+    }
+    .auth-alert {
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      background: var(--rose-50);
+      color: var(--rose-700);
+      border: 1px solid var(--rose-100);
+      overflow-wrap: anywhere;
+    }
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      color: var(--slate-900);
+      background: var(--white);
+      transition: border-color 0.15s;
+    }
+    .form-input:focus {
+      border-color: var(--blue-600);
+      outline: none;
+    }
+    .pwd-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pwd-wrapper .form-input { padding-right: 42px; }
+    .btn-pwd-toggle {
+      position: absolute;
+      right: 8px;
+      background: none;
+      border: none;
+      color: var(--slate-500);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+    }
+    .btn-pwd-toggle:hover { color: var(--slate-800); }
+    .auth-security-note {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--slate-200);
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    /* =========================================================================
+       ESTRUTURA PRINCIPAL DA APLICAÇÃO AUTENTICADA
+       ========================================================================= */
+    .app-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Topbar Institucional */
+    .topbar {
+      background: var(--slate-900);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-md);
+      border-bottom: 3px solid var(--amber-600);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .topbar-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius);
+      background: var(--slate-800);
+      border: 1px solid var(--slate-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fbbf24;
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .topbar-title h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    #headerUserName {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .topbar-meta {
+      font-size: 0.84rem;
+      color: var(--slate-300);
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .topbar-meta > span {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .meta-sep { color: var(--slate-400); }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--slate-800);
+      color: var(--slate-200);
+      border: 1px solid var(--slate-700);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-top:hover { background: var(--slate-700); color: var(--white); }
+    .btn-top-logout {
+      background: rgba(225, 29, 72, 0.16);
+      color: #fda4af;
+      border-color: rgba(225, 29, 72, 0.35);
+    }
+    .btn-top-logout:hover { background: var(--rose-600); color: var(--white); }
+
+    /* Menu Principal de Módulos */
+    .module-nav {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 6px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+    .module-tab {
+      flex: 1;
+      min-width: 190px;
+      padding: 11px 16px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--slate-600);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: none;
+    }
+    .module-tab:hover {
+      background: var(--slate-100);
+      color: var(--slate-900);
+    }
+    .module-tab.active {
+      background: var(--slate-900);
+      color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+    .module-badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.16);
+      color: inherit;
+    }
+    .module-tab.active .module-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--white);
+    }
+
+    /* Botões Gerais */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--blue-600); color: var(--white); }
+    .btn-primary:hover { background: var(--blue-700); }
+    .btn-dark { background: var(--slate-900); color: var(--white); }
+    .btn-dark:hover { background: var(--slate-800); }
+    .btn-success { background: var(--emerald-700); color: var(--white); }
+    .btn-success:hover { background: #065f46; }
+    .btn-secondary {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+    }
+    .btn-secondary:hover { background: var(--slate-200); color: var(--slate-900); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    /* =========================================================================
+       MÓDULO 1: ESPECIALIDADES, MESTRADOS E FAIXA
+       ========================================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: box-shadow 0.15s;
+    }
+    .kpi-card:hover { border-color: var(--slate-400); box-shadow: var(--shadow); }
+    .kpi-card.active {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+      background: #fafcff;
+    }
+    .kpi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .kpi-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-600);
+    }
+    .kpi-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .kpi-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.1;
+    }
+    .kpi-desc { font-size: 0.8rem; color: var(--slate-600); margin-top: 4px; }
+
+    .section-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mestrados-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 10px;
+    }
+    .mestrado-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mestrado-item.conquistado {
+      background: var(--emerald-50);
+      border-color: #a7f3d0;
+    }
+    .mestrado-item.andamento {
+      background: var(--amber-50);
+      border-color: #fde68a;
+    }
+    .mestrado-nome { font-size: 0.84rem; font-weight: 700; color: var(--slate-900); }
+    .mestrado-meta { font-size: 0.75rem; font-weight: 700; }
+    .mestrado-item.conquistado .mestrado-meta { color: var(--emerald-700); }
+    .mestrado-item.andamento .mestrado-meta { color: var(--amber-700); }
+    .mestrado-item.neutro .mestrado-meta { color: var(--slate-600); }
+
+    /* Controles da Tabela */
+    .controls-panel {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-wrapper {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+    .search-icon-pos {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--slate-400);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      color: var(--slate-900);
+    }
+    .select-control {
+      padding: 9px 12px;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--slate-800);
+      font-size: 0.86rem;
+      font-weight: 600;
+      min-width: 175px;
+    }
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--slate-200);
+      padding-top: 14px;
+    }
+    .tab-item {
+      padding: 7px 13px;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: none;
+    }
+    .tab-item:hover { background: var(--slate-100); color: var(--slate-900); }
+    .tab-item.active {
+      background: var(--slate-900);
+      color: var(--white);
+      border-color: var(--slate-900);
+    }
+    .tab-item.tab-metas.active {
+      background: var(--purple-700);
+      border-color: var(--purple-700);
+    }
+
+    /* Tabela */
+    .table-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .table-caption-bar {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .table-title { font-size: 0.98rem; font-weight: 700; color: var(--slate-900); }
+    .table-subtitle { font-size: 0.8rem; color: var(--slate-600); margin-top: 2px; }
+    .table-counter {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      background: var(--slate-100);
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--slate-200);
+    }
+    .table-responsive { overflow-x: auto; max-height: 760px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.86rem; }
+    th {
+      background: var(--slate-100);
+      padding: 11px 15px;
+      font-weight: 700;
+      color: var(--slate-700);
+      border-bottom: 2px solid var(--slate-300);
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      position: sticky;
+      top: 0;
+      z-index: 4;
+    }
+    td {
+      padding: 11px 15px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: middle;
+      color: var(--slate-800);
+    }
+    tr:nth-child(even) td { background-color: #fafbfc; }
+    tr:hover td { background-color: var(--slate-100); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .badge-sgc-sim { background: var(--emerald-50); color: var(--emerald-700); border: 1px solid #a7f3d0; }
+    .badge-sgc-nao { background: var(--rose-50); color: var(--rose-700); border: 1px solid #fecaca; }
+    .badge-diff-facil { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .badge-diff-medio { background: #fefce8; color: #854d0e; border: 1px solid #fef08a; }
+    .badge-diff-dificil { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+    .badge-area { background: var(--slate-100); color: var(--slate-800); border: 1px solid var(--slate-300); }
+
+    .action-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .btn-row {
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid transparent;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+    }
+    .btn-row:hover { background: var(--slate-200); color: var(--slate-900); }
+    .btn-row-promote { background: var(--purple-50); color: var(--purple-700); border-color: #ddd6fe; }
+    .btn-row-promote:hover { background: var(--purple-600); color: var(--white); }
+    .btn-row-doc { background: var(--blue-50); color: var(--blue-700); border-color: #bfdbfe; }
+    .btn-row-doc:hover { background: var(--blue-600); color: var(--white); }
+    .btn-row-delete { background: var(--rose-50); color: var(--rose-700); border-color: #fecaca; }
+    .btn-row-delete:hover { background: var(--rose-600); color: var(--white); }
+
+    .empty-state {
+      padding: 44px 24px;
+      text-align: center;
+      color: var(--slate-600);
+    }
+    .empty-state h3 { font-size: 1.05rem; color: var(--slate-900); margin-bottom: 6px; }
+    .empty-state p { font-size: 0.86rem; margin-bottom: 14px; }
+
+    /* =========================================================================
+       MÓDULO 2: SELEÇÃO MÚLTIPLA EM LOTE (CATÁLOGO DE ÁREAS E DIVISÕES)
+       ========================================================================= */
+    .catalog-Area-block {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .catalog-area-header {
+      padding: 14px 18px;
+      background: var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .catalog-area-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+    .area-color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .catalog-division-group {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .catalog-division-group:last-child { border-bottom: none; }
+    .catalog-division-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-600);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .catalog-items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 8px;
+    }
+    .catalog-check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--slate-200);
+      border-radius: 6px;
+      cursor: pointer;
+      background: var(--white);
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .catalog-check-card:hover {
+      border-color: var(--blue-600);
+      background: #f8fbff;
+    }
+    .catalog-check-card.selected {
+      border-color: var(--blue-600);
+      background: var(--blue-50);
+    }
+    .catalog-check-card.owned {
+      background: var(--slate-50);
+      border-color: var(--slate-200);
+      opacity: 0.78;
+    }
+    .catalog-check-card input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--blue-600);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .catalog-item-info { flex: 1; min-width: 0; }
+    .catalog-item-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.3;
+    }
+    .catalog-item-sub {
+      font-size: 0.73rem;
+      color: var(--slate-600);
+      margin-top: 2px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Barra Fixa Inferior de Cadastro em Lote */
+    .bulk-sticky-bar {
+      position: sticky;
+      bottom: 12px;
+      z-index: 40;
+      background: var(--slate-900);
+      color: var(--white);
+      padding: 14px 20px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--slate-700);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .bulk-options {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .bulk-select {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--slate-600);
+      background: var(--slate-800);
+      color: var(--white);
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .bulk-input {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--slate-600);
+      background: var(--slate-800);
+      color: var(--white);
+      font-size: 0.83rem;
+      width: 170px;
+    }
+
+    /* =========================================================================
+       MÓDULO 3: CLASSES E REQUISITOS DA DSA
+       ========================================================================= */
+    .classes-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .class-pill-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--slate-400);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: box-shadow 0.15s;
+      box-shadow: var(--shadow-sm);
+    }
+    .class-pill-card:hover { box-shadow: var(--shadow); }
+    .class-pill-card.active {
+      box-shadow: 0 0 0 2px var(--slate-900);
+      background: #fcfdff;
+    }
+    .class-pill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .class-pill-name { font-size: 0.94rem; font-weight: 800; color: var(--slate-900); }
+    .class-pill-age { font-size: 0.75rem; font-weight: 700; color: var(--slate-600); }
+    .class-pill-adv { font-size: 0.75rem; color: var(--slate-600); margin-bottom: 8px; }
+    .mini-progress-track {
+      height: 6px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+    .mini-progress-fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
+    .class-pill-stats {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2px 6px;
+    }
+    .class-pill-stats-adv {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--slate-200);
+    }
+
+    .req-section-block {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .req-section-head {
+      background: var(--slate-100);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .req-section-title { font-size: 0.9rem; font-weight: 800; color: var(--slate-900); }
+    .req-row {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--slate-100);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .req-row:last-child { border-bottom: none; }
+    .req-row.done { background: #f8fdfb; }
+    .req-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--emerald-600);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .req-body { flex: 1; }
+    .req-text { font-size: 0.88rem; color: var(--slate-800); }
+    .req-row.done .req-text { color: var(--slate-700); }
+    .req-meta-bar {
+      margin-top: 6px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--slate-600);
+    }
+    .req-sign-input {
+      padding: 4px 8px;
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      font-size: 0.76rem;
+      width: 210px;
+    }
+
+    /* =========================================================================
+       MÓDULO 4: CARTÃO VIRTUAL OFICIAL DO DESBRAVADOR
+       ========================================================================= */
+    .virtual-card-sheet {
+      background: var(--white);
+      border: 2px solid var(--slate-800);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .vc-banner {
+      background: var(--slate-900);
+      color: var(--white);
+      padding: 24px 28px;
+      border-bottom: 4px solid var(--amber-600);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .vc-identity {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .vc-identity h2 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em; }
+    .vc-identity p { color: var(--slate-300); font-size: 0.88rem; margin-top: 3px; }
+    .vc-stamp {
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: rgba(251, 191, 36, 0.1);
+      color: #fde68a;
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      text-align: right;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .vc-body { padding: 24px 28px; }
+    .vc-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .vc-field-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-600);
+      font-weight: 700;
+    }
+    .vc-field-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-top: 2px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .vc-strips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .vc-class-box {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--slate-50);
+    }
+    .vc-class-bar {
+      padding: 8px 12px;
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .vc-class-content {
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--slate-700);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .vc-esp-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 6px 16px;
+      font-size: 0.82rem;
+    }
+    .vc-esp-item {
+      padding: 4px 0;
+      border-bottom: 1px dotted var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .vc-esp-item > span {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+    .vc-esp-item > span:first-child {
+      overflow-wrap: anywhere;
+    }
+
+    /* Modais */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .modal-window {
+      background: var(--white);
+      width: 100%;
+      max-width: 540px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--slate-300);
+      overflow: hidden;
+    }
+    .modal-head {
+      background: var(--slate-900);
+      color: var(--white);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-head h2 { font-size: 1.05rem; font-weight: 700; }
+    .btn-close-modal {
+      background: transparent;
+      border: none;
+      color: var(--slate-400);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+    }
+    .btn-close-modal:hover { color: var(--white); }
+    .modal-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+    .modal-actions {
+      padding: 14px 20px;
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast */
+    #toastContainer {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--slate-900);
+      color: var(--white);
+      padding: 13px 18px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid var(--emerald-600);
+      z-index: 250;
+      max-width: 420px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    #toastMsg {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    @media print {
+      body { background: var(--white); }
+      .topbar, .module-nav, .no-print, #toastContainer { display: none !important; }
+      .app-shell { padding: 0; max-width: 100%; }
+      .virtual-card-sheet { box-shadow: none; border: 1px solid #000; }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell { padding: 14px 12px 44px; }
+      .auth-header { padding: 22px 20px 18px; }
+      .auth-body { padding: 20px; }
+      .form-row-2 { grid-template-columns: 1fr; }
+
+      /* Topbar & Module Nav */
+      .topbar { padding: 14px; flex-direction: column; align-items: flex-start; gap: 10px; }
+      .topbar-title h1 { font-size: 1.15rem; }
+      .topbar-meta { gap: 4px 8px; font-size: 0.8rem; }
+      .topbar-actions { width: 100%; }
+      .btn-top { min-height: 44px; min-width: 44px; padding: 9px 11px; justify-content: center; flex: 1 1 auto; }
+      .module-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; }
+      .module-tab { min-width: 0; min-height: 48px; font-size: 0.8125rem; line-height: 1.25; padding: 10px 9px; background: var(--slate-50); border-color: var(--slate-200); color: var(--slate-700); }
+      .module-tab.active { background: var(--slate-900); border-color: var(--slate-900); color: var(--white); }
+      .module-badge { font-size: 0.75rem; }
+
+      /* Mestrados Compact Grid */
+      .mestrados-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .mestrado-item { padding: 10px; min-width: 0; overflow-wrap: break-word; }
+      .mestrado-nome { font-size: 0.8rem; line-height: 1.25; }
+      .mestrado-meta { font-size: 0.75rem; line-height: 1.25; }
+
+      /* Touch Targets >= 44x44 & Readable Fonts >= 12px */
+      .auth-tab { min-height: 44px; }
+      .form-input { min-height: 44px; font-size: 1rem; padding: 10px 12px; }
+      .pwd-wrapper .form-input { padding-right: 48px; }
+      .btn-pwd-toggle { min-width: 44px; min-height: 44px; right: 2px; align-items: center; justify-content: center; }
+      .search-input { min-height: 44px; font-size: 1rem; padding: 10px 12px 10px 38px; }
+      .select-control { min-height: 44px; width: 100%; font-size: 0.95rem; }
+      .btn, .btn-sm { min-height: 44px; min-width: 44px; width: 100%; padding: 10px 14px; font-size: 0.85rem; }
+      .check-label { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+      .badge { font-size: 0.78rem; }
+
+      /* KPI Grid (zero horizontal expansion) */
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-card { min-width: 0; padding: 14px 12px; overflow: hidden; }
+      .kpi-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .kpi-title { font-size: 0.75rem; line-height: 1.25; overflow-wrap: anywhere; }
+      .kpi-pill { font-size: 0.75rem; }
+      .kpi-number { font-size: 1.65rem; }
+
+      /* Controls & Filter Tabs */
+      .controls-panel { padding: 14px; }
+      .controls-row { flex-direction: column; align-items: stretch; }
+      .search-wrapper { min-width: 0; width: 100%; }
+      .tabs-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .tab-item { min-height: 44px; min-width: 44px; padding: 10px 8px; font-size: 0.8rem; text-align: center; }
+
+      /* Table-to-Card Conversion (#viewEspecialidades) */
+      .table-caption-bar { padding: 14px; }
+      .table-responsive { overflow-x: visible; max-height: none; padding: 12px; }
+      .table-responsive table,
+      .table-responsive tbody,
+      .table-responsive tr,
+      .table-responsive td { display: block; width: 100%; }
+      .table-responsive thead { display: none; }
+      .table-responsive tr {
+        background: var(--white);
+        border: 1px solid var(--slate-200);
+        border-left: 3px solid var(--slate-400);
+        border-radius: var(--radius);
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        box-shadow: var(--shadow-sm);
+      }
+      .table-responsive tr:last-child { margin-bottom: 0; }
+      .table-responsive tr:nth-child(even) td,
+      .table-responsive tr:hover td { background-color: transparent; }
+      .table-responsive td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--slate-100);
+        text-align: right;
+        font-size: 0.85rem;
+      }
+      .table-responsive td[data-label="Especialidade"] strong {
+        font-size: 0.92rem;
+        color: var(--slate-900);
+      }
+      .table-responsive td::before {
+        content: attr(data-label);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--slate-600);
+        text-align: left;
+        flex-shrink: 0;
+      }
+      .table-responsive td strong,
+      .table-responsive td code,
+      .table-responsive td .badge,
+      .table-responsive td > span,
+      .table-responsive td .td-stack,
+      .table-responsive td .td-stack > * {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .table-responsive td .td-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+      .table-responsive td:last-child { display: block; border-bottom: none; padding-top: 10px; padding-bottom: 2px; text-align: left; }
+      .table-responsive td:last-child::before { display: block; margin-bottom: 8px; }
+      .action-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+      .action-group > :first-child { grid-column: 1 / -1; }
+      .btn-row { min-height: 44px; min-width: 44px; width: 100%; padding: 10px 12px; font-size: 0.82rem; justify-content: center; }
+      .table-responsive td[data-label="Material / Observação"] .btn-row { width: auto; max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+
+      /* Catalog Bulk Bar (#viewLote) */
+      .catalog-area-header { padding: 12px 14px; }
+      .catalog-area-actions { width: 100%; }
+      .catalog-division-group { padding: 12px 14px; }
+      .catalog-division-title { font-size: 0.78rem; flex-wrap: wrap; gap: 4px; }
+      .catalog-items-grid { grid-template-columns: 1fr; }
+      .catalog-check-card { min-height: 48px; }
+      .catalog-item-sub { font-size: 0.78rem; }
+      .bulk-sticky-bar { position: static; flex-direction: column; align-items: stretch; padding: 14px; }
+      .bulk-options { flex-direction: column; align-items: stretch; gap: 10px; }
+      .bulk-input, .bulk-select { width: 100%; min-height: 44px; font-size: 0.875rem; }
+
+      /* Classes (#viewClasses) */
+      .classes-selector-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 10px;
+        padding: 4px 4px 10px 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .class-pill-card { flex: 0 0 210px; scroll-snap-align: start; min-height: 44px; }
+      .class-pill-age, .class-pill-adv, .class-pill-stats { font-size: 0.78rem; }
+      #classeDetalheContainer .form-field { width: 100%; min-width: 0 !important; }
+      #classeDetalheContainer .form-field label { font-size: 0.78rem !important; }
+      .req-section-head { flex-direction: column; align-items: flex-start; }
+      .req-section-actions { width: 100%; flex-wrap: wrap; justify-content: space-between; }
+      .req-section-actions .btn-row { width: auto; flex: 1 1 auto; }
+      .req-row { padding: 10px 12px; gap: 8px; }
+      .req-check-label { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; flex-shrink: 0; cursor: pointer; }
+      .req-row input[type="checkbox"] { margin-top: 0; }
+      .req-meta-bar { font-size: 0.8rem; }
+      .req-sign-input { width: 100%; min-height: 44px; padding: 10px 12px; font-size: 0.9rem; }
+
+      /* Cartão Virtual (#viewCartao) */
+      .vc-banner { padding: 18px 16px; }
+      .vc-stamp { text-align: left; width: 100%; }
+      .vc-body { padding: 18px 16px; }
+      .vc-field-label { font-size: 0.78rem; }
+      .vc-strips-grid, .vc-esp-columns { grid-template-columns: 1fr; }
+      .vc-esp-item { flex-wrap: wrap; min-width: 0; }
+      .vc-esp-item > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+
+      /* Modals & Toast */
+      .modal-backdrop { padding: 10px; }
+      .modal-window { display: flex; flex-direction: column; max-height: 92dvh; max-width: 100%; }
+      .modal-window > form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+      .modal-head { flex-shrink: 0; padding: 14px 16px; }
+      .btn-close-modal { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+      .modal-content { flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: auto; padding: 16px; }
+      .modal-actions { flex-shrink: 0; padding: 12px 16px; flex-wrap: wrap; }
+      .modal-actions .btn { flex: 1 1 140px; }
+      #toastContainer { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+    }
+
+    @media (max-width: 480px) {
+      .vc-info-grid { grid-template-columns: 1fr; }
+      .tabs-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AVISO CASO ABERTO VIA FILE:// SEM SERVIDOR -->
+  <div id="fileProtocolWarning" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Servidor Local Necessário</h1>
+        <p>Plataforma Multiusuário com Banco de Dados SQLite</p>
+      </div>
+      <div class="auth-body">
+        <p style="font-size:0.92rem; color:var(--slate-700); margin-bottom:14px;">
+          Você abriu o arquivo HTML diretamente pelo explorador de pastas. Para ativar o login criptografado, o isolamento de contas e o banco de dados SQLite do clube, inicie o sistema pelo inicializador:
+        </p>
+        <div style="background:var(--slate-100); padding:12px 14px; border-radius:6px; font-family:monospace; font-weight:700; margin-bottom:16px;">
+          Dê dois cliques em: INICIAR_SISTEMA.bat
+        </div>
+        <a href="http://localhost:8080" class="btn btn-primary" style="width:100%;">Tentar conectar em http://localhost:8080</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       TELA DE AUTENTICAÇÃO (LOGIN E CADASTRO)
+       ========================================================================= -->
+  <section id="authScreen" class="auth-screen hidden" aria-label="Autenticação do Desbravador">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-brand">
+          <div class="auth-emblem" aria-hidden="true">
+            <svg class="svg-icon svg-icon-xl" viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/></svg>
+          </div>
+          <div>
+            <h1>Plataforma do Clube de Desbravadores</h1>
+            <p>Especialidades, Classes e Cartão Virtual Individual</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tabBtnLogin" onclick="alternarAbaAuth('login')">Entrar na Conta</button>
+        <button type="button" class="auth-tab" id="tabBtnRegistro" onclick="alternarAbaAuth('registro')">Cadastrar Desbravador</button>
+      </div>
+
+      <div class="auth-body">
+        <div id="authErrorBox" class="auth-alert hidden" role="alert"></div>
+
+        <!-- Formulário de Login -->
+        <form id="formLogin" class="auth-form" onsubmit="realizarLogin(event)">
+          <div class="form-field">
+            <label for="loginUsername">Usuário de Acesso</label>
+            <input type="text" id="loginUsername" class="form-input" required autocomplete="username" placeholder="Digite seu login">
+          </div>
+
+          <div class="form-field">
+            <label for="loginPassword">Senha</label>
+            <div class="pwd-wrapper">
+              <input type="password" id="loginPassword" class="form-input" required autocomplete="current-password" placeholder="Digite sua senha">
+              <button type="button" class="btn-pwd-toggle" onclick="togglePasswordVisibility('loginPassword')" aria-label="Mostrar ou ocultar senha">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:11px; margin-top:4px;">
+            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            Acessar Meu Perfil Protegido
+          </button>
+        </form>
+
+        <!-- Formulário de Cadastro de Novo Desbravador -->
+        <form id="formRegistro" class="auth-form hidden" onsubmit="realizarCadastro(event)">
+          <div class="form-field">
+            <label for="regNome">Nome Completo do Desbravador *</label>
+            <input type="text" id="regNome" class="form-input" required placeholder="Ex: Lucas Andrade">
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="regUsername">Login de Acesso *</label>
+              <input type="text" id="regUsername" class="form-input" required placeholder="Ex: lucas.andrade" pattern="[a-zA-Z0-9._-]{3,30}">
+            </div>
+            <div class="form-field">
+              <label for="regNascimento">Data de Nascimento</label>
+              <input type="date" id="regNascimento" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="regClube">Clube</label>
+              <input type="text" id="regClube" class="form-input" value="Clube de Desbravadores">
+            </div>
+            <div class="form-field">
+              <label for="regUnidade">Unidade</label>
+              <input type="text" id="regUnidade" class="form-input" placeholder="Ex: Unidade Falcão">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="regCargo">Função no Clube</label>
+            <select id="regCargo" class="form-input">
+              <option value="Desbravador">Desbravador(a)</option>
+              <option value="Capitão de Unidade">Capitão / Secretário de Unidade</option>
+              <option value="Conselheiro(a)">Conselheiro(a)</option>
+              <option value="Instrutor(a)">Instrutor(a)</option>
+              <option value="Secretaria / Diretoria">Secretaria / Diretoria</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="regSenha">Criar Senha * (mín. 6)</label>
+              <input type="password" id="regSenha" class="form-input" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 dígitos">
+            </div>
+            <div class="form-field">
+              <label for="regSenhaConf">Confirmar Senha *</label>
+              <input type="password" id="regSenhaConf" class="form-input" required minlength="6" autocomplete="new-password" placeholder="Repita a senha">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success" style="width:100%; padding:11px; margin-top:4px;">
+            Criar Minha Conta e Acessar Cartão Virtual
+          </button>
+        </form>
+
+        <div class="auth-security-note">
+          <svg class="svg-icon" style="margin-top:2px; color:var(--slate-600);" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div>
+            <strong>Isolamento Individual Garantido:</strong> As senhas são protegidas com criptografia nativa (<code>scrypt</code>) e cada desbravador visualiza e edita exclusivamente suas próprias especialidades, classes e cartão virtual.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       APLICAÇÃO PRINCIPAL (EXIBIDA SOMENTE APÓS LOGIN)
+       ========================================================================= -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- Cabeçalho do Perfil Logado -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <div class="topbar-logo" aria-hidden="true">
+          <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/></svg>
+        </div>
+        <div class="topbar-title">
+          <h1 id="headerUserName">Desbravador</h1>
+          <div class="topbar-meta">
+            <span id="headerUserClube">Clube de Desbravadores</span>
+            <span class="meta-sep">&bull;</span>
+            <span id="headerUserUnidade">Unidade</span>
+            <span class="meta-sep">&bull;</span>
+            <span id="headerUserCargo">Cargo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-top" onclick="abrirModalPerfil()">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Meu Perfil e Senha
+        </button>
+        <a href="/qrcode" class="btn-top">
+          <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Link Público / QR Code
+        </a>
+        <button type="button" class="btn-top btn-top-logout" onclick="realizarLogout()">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <!-- Navegação entre os 4 Módulos do Sistema -->
+    <nav class="module-nav" aria-label="Módulos do Sistema">
+      <button type="button" class="module-tab active" id="navModEspecialidades" onclick="alternarModulo('especialidades')">
+        <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Minhas Especialidades
+        <span class="module-badge" id="navBadgeFaixa">0</span>
+      </button>
+
+      <button type="button" class="module-tab" id="navModLote" onclick="alternarModulo('lote')">
+        <svg class="svg-icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        Adicionar Múltiplas (Catálogo)
+      </button>
+
+      <button type="button" class="module-tab" id="navModClasses" onclick="alternarModulo('classes')">
+        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Classes e Requisitos
+        <span class="module-badge" id="navBadgeClasses">0/7</span>
+      </button>
+
+      <button type="button" class="module-tab" id="navModCartao" onclick="alternarModulo('cartao')">
+        <svg class="svg-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="12" x2="12" y2="12"/><line x1="6" y1="16" x2="10" y2="16"/><circle cx="17" cy="11" r="2"/></svg>
+        Cartão Virtual
+      </button>
+    </nav>
+
+    <!-- =======================================================================
+         VISÃO 1: MINHAS ESPECIALIDADES, FAIXA E MESTRADOS
+         ======================================================================= -->
+    <div id="viewEspecialidades">
+      <!-- Indicadores KPI -->
+      <section class="kpi-grid" aria-label="Resumo do Repertório">
+        <div class="kpi-card active" id="cardFaixa" role="button" tabindex="0" onclick="setFilter('faixa')" onkeydown="handleCardKey(event, 'faixa')">
+          <div class="kpi-header">
+            <span class="kpi-title">Na Minha Faixa</span>
+            <span class="kpi-pill" style="background:var(--emerald-50); color:var(--emerald-700);">Concluídas</span>
+          </div>
+          <div class="kpi-number" id="countFaixa">0</div>
+          <div class="kpi-desc">Insígnias conquistadas no repertório</div>
+        </div>
+
+        <div class="kpi-card" id="cardSGC" role="button" tabindex="0" onclick="setFilter('sgc')" onkeydown="handleCardKey(event, 'sgc')">
+          <div class="kpi-header">
+            <span class="kpi-title">Homologadas SGC</span>
+            <span class="kpi-pill" style="background:var(--blue-50); color:var(--blue-700);">Oficial</span>
+          </div>
+          <div class="kpi-number" id="countSGC">0</div>
+          <div class="kpi-desc">Confirmadas no sistema da DSA</div>
+        </div>
+
+        <div class="kpi-card" id="cardPendentes" role="button" tabindex="0" onclick="setFilter('pendentes-sgc')" onkeydown="handleCardKey(event, 'pendentes-sgc')">
+          <div class="kpi-header">
+            <span class="kpi-title">Na Faixa sem SGC</span>
+            <span class="kpi-pill" style="background:var(--rose-50); color:var(--rose-700);">Pendentes</span>
+          </div>
+          <div class="kpi-number" id="countPendentes">0</div>
+          <div class="kpi-desc">Aguardando lançamento da secretaria</div>
+        </div>
+
+        <div class="kpi-card" id="cardMetas" role="button" tabindex="0" onclick="setFilter('metas')" onkeydown="handleCardKey(event, 'metas')">
+          <div class="kpi-header">
+            <span class="kpi-title">Metas (Quero Fazer)</span>
+            <span class="kpi-pill" style="background:var(--purple-50); color:var(--purple-700);">Separadas</span>
+          </div>
+          <div class="kpi-number" id="countMetas">0</div>
+          <div class="kpi-desc">Isoladas do total da faixa</div>
+        </div>
+      </section>
+
+      <!-- Mestrados Calculados Automaticamente -->
+      <section class="section-card" aria-labelledby="mestradosTitle">
+        <div class="section-header">
+          <h2 id="mestradosTitle" class="section-title">
+            <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            <span>Mestrados Oficiais (<span id="mestradosCount">0</span> Conquistados)</span>
+          </h2>
+          <span class="badge badge-diff-medio" id="badgeMestradoDestaque">Progresso de Mestrados</span>
+        </div>
+        <div class="mestrados-grid" id="mestradosContainer"></div>
+      </section>
+
+      <!-- Barra de Ferramentas e Filtros -->
+      <section class="controls-panel" aria-label="Filtros e Ações de Especialidades">
+        <div class="controls-row">
+          <div class="search-wrapper">
+            <span class="search-icon-pos" aria-hidden="true">
+              <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="search" id="searchInput" class="search-input" placeholder="Filtrar minhas especialidades por nome, código ou instrutor..." oninput="carregarTabela()">
+          </div>
+
+          <select id="areaFilter" class="select-control" onchange="carregarTabela()" aria-label="Filtrar por Área">
+            <option value="all">Todas as Áreas</option>
+          </select>
+
+          <select id="diffFilter" class="select-control" onchange="carregarTabela()" aria-label="Filtrar por Dificuldade">
+            <option value="all">Todos os Níveis</option>
+            <option value="Fácil">Nível Fácil</option>
+            <option value="Médio">Nível Médio</option>
+            <option value="Difícil">Nível Difícil</option>
+          </select>
+
+          <button type="button" class="btn btn-primary" onclick="alternarModulo('lote')">
+            <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Selecionar Várias Especialidades
+          </button>
+
+          <button type="button" class="btn btn-secondary" onclick="abrirModalCadastro()">
+            <svg class="svg-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Cadastro Avulso
+          </button>
+
+          <a href="/api/exportar/csv" class="btn btn-success" download>
+            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar CSV
+          </a>
+        </div>
+
+        <div class="tabs-bar">
+          <button type="button" class="tab-item active" id="tab-faixa" onclick="setFilter('faixa')">
+            Na Minha Faixa (<span id="tabCountFaixa">0</span>)
+          </button>
+          <button type="button" class="tab-item" id="tab-sgc" onclick="setFilter('sgc')">
+            Homologadas no SGC (<span id="tabCountSGC">0</span>)
+          </button>
+          <button type="button" class="tab-item" id="tab-pendentes-sgc" onclick="setFilter('pendentes-sgc')">
+            Na Faixa sem SGC (<span id="tabCountPendentes">0</span>)
+          </button>
+          <button type="button" class="tab-item tab-metas" id="tab-metas" onclick="setFilter('metas')">
+            Metas: Quero Fazer (<span id="tabCountMetas">0</span>)
+          </button>
+        </div>
+      </section>
+
+      <!-- Tabela Principal -->
+      <main class="table-card">
+        <div class="table-caption-bar">
+          <div>
+            <h2 id="tableSectionTitle" class="table-title">Especialidades Concluídas na Minha Faixa</h2>
+            <p id="tableSectionSub" class="table-subtitle">Ordenação alfabética rigorosa de A a Z</p>
+          </div>
+          <div class="table-counter">
+            Exibindo: <strong id="queryCount">0</strong> registro(s)
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table aria-describedby="tableSectionSub">
+            <thead>
+              <tr id="tableHeaderRow"></tr>
+            </thead>
+            <tbody id="specialtiesTableBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state hidden">
+            <h3>Nenhuma especialidade encontrada nesta visualização</h3>
+            <p>Use o catálogo do clube para selecionar e adicionar múltiplas especialidades de uma só vez ao seu repertório.</p>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="alternarModulo('lote')">Abrir Catálogo de Seleção Múltipla</button>
+              <button type="button" class="btn btn-secondary" onclick="limparFiltros()">Limpar Filtros</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- =======================================================================
+         VISÃO 2: ADICIONAR MÚLTIPLAS ESPECIALIDADES (CATÁLOGO POR ÁREAS E DIVISÕES)
+         ======================================================================= -->
+    <div id="viewLote" class="hidden">
+      <section class="section-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Catálogo Oficial de Especialidades do Clube (Seleção Múltipla)</h2>
+            <p style="font-size:0.84rem; color:var(--slate-600); margin-top:2px;">
+              Pesquise e marque quantas especialidades desejar através das áreas e divisões oficiais (Ensinos Bíblicos, Atividades Agrícolas, Atividades Missionárias, Saúde, Natureza, Recreativas, ADRA e mais) para cadastrá-las juntas em seu repertório.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="abrirModalCadastro()">
+            Não encontrou na lista? Cadastrar Nova
+          </button>
+        </div>
+
+        <div class="controls-row" style="margin-top:10px;">
+          <div class="search-wrapper">
+            <span class="search-icon-pos" aria-hidden="true">
+              <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="search" id="catSearchInput" class="search-input" list="catalogoSugestoesList" placeholder="Pesquisar no catálogo (ex: Agricultura, Apicultura, Sábado, Orquídeas, Natação)..." oninput="renderizarCatalogoLote()">
+            <datalist id="catalogoSugestoesList"></datalist>
+          </div>
+
+          <select id="catAreaSelect" class="select-control" onchange="atualizarDivisoesCatalogo(); renderizarCatalogoLote();" aria-label="Filtrar Catálogo por Área">
+            <option value="all">Todas as 10 Áreas Oficiais</option>
+          </select>
+
+          <select id="catDivisaoSelect" class="select-control" onchange="renderizarCatalogoLote()" aria-label="Filtrar Catálogo por Divisão">
+            <option value="all">Todas as Divisões</option>
+          </select>
+
+          <label class="check-label" style="display:inline-flex; align-items:center; gap:6px; font-size:0.83rem; font-weight:600; color:var(--slate-700); cursor:pointer;">
+            <input type="checkbox" id="catHideOwned" onchange="renderizarCatalogoLote()">
+            Ocultar já concluídas
+          </label>
+        </div>
+      </section>
+
+      <!-- Blocos Agrupados por Área e Divisão -->
+      <div id="catalogoAgrupadoContainer"></div>
+
+      <!-- Barra Fixa de Confirmação em Lote -->
+      <div class="bulk-sticky-bar">
+        <div>
+          <div style="font-size:0.95rem; font-weight:800;">
+            <span id="bulkSelectedCount">0</span> especialidade(s) marcada(s) para cadastro
+          </div>
+          <div style="font-size:0.78rem; color:var(--slate-300);">
+            Selecione várias especialidades nas caixas acima e salve tudo de uma vez.
+          </div>
+        </div>
+
+        <div class="bulk-options">
+          <select id="bulkTipoDestino" class="bulk-select" onchange="sincronizarEstadoSgcLote()" aria-label="Destino das especialidades selecionadas">
+            <option value="faixa">Adicionar na Minha Faixa (Já Concluídas)</option>
+            <option value="meta">Adicionar em Metas (Quero Fazer)</option>
+          </select>
+
+          <label class="check-label" style="display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="bulkSgcCheck" checked>
+            Já homologadas no SGC
+          </label>
+
+          <input type="text" id="bulkInstrutor" class="bulk-input" placeholder="Instrutor / Ano (opcional)">
+
+          <button type="button" class="btn btn-secondary btn-sm" onclick="limparSelecaoLote()">Limpar Seleção</button>
+          <button type="button" class="btn btn-success" onclick="salvarEspecialidadesEmLote()">
+            <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Cadastrar Selecionadas
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         VISÃO 3: CLASSES E REQUISITOS DA DSA
+         ======================================================================= -->
+    <div id="viewClasses" class="hidden">
+      <!-- Seletor das 7 Classes -->
+      <div class="classes-selector-grid" id="classesSelectorGrid" role="tablist" aria-label="Classes dos Desbravadores"></div>
+
+      <!-- Painel Detalhado da Classe Selecionada -->
+      <div id="classeDetalheContainer"></div>
+    </div>
+
+    <!-- =======================================================================
+         VISÃO 4: CARTÃO VIRTUAL DO DESBRAVADOR
+         ======================================================================= -->
+    <div id="viewCartao" class="hidden">
+      <div class="section-header no-print" style="margin-bottom:14px;">
+        <div>
+          <h2 class="section-title">Cartão Virtual Oficial de Registro e Investidura</h2>
+          <p style="font-size:0.84rem; color:var(--slate-600);">Documento consolidado individual do desbravador pronto para conferência ou impressão em PDF.</p>
+        </div>
+        <button type="button" class="btn btn-dark" onclick="window.print()">
+          <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Imprimir / Salvar Cartão em PDF
+        </button>
+      </div>
+
+      <div id="cartaoVirtualRender"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: CADASTRO / EDIÇÃO INDIVIDUAL DE ESPECIALIDADE
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modalEspecialidade" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-window">
+      <div class="modal-head">
+        <h2 id="modalTitle">Cadastrar Especialidade</h2>
+        <button type="button" class="btn-close-modal" onclick="fecharModal('modalEspecialidade')" aria-label="Fechar janela">
+          <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="formEspecialidade" onsubmit="salvarEspecialidade(event)">
+        <input type="hidden" id="espId">
+        <div class="modal-content">
+          <div class="form-field">
+            <label for="espNome">Nome da Especialidade *</label>
+            <input type="text" id="espNome" class="form-input" required placeholder="Ex: Apicultura">
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="espAreaId">Área Oficial DSA *</label>
+              <select id="espAreaId" class="form-input" required></select>
+            </div>
+            <div class="form-field">
+              <label for="espCodigo">Código Oficial DSA</label>
+              <input type="text" id="espCodigo" class="form-input" placeholder="Ex: AA-002">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="espDificuldade">Dificuldade *</label>
+              <select id="espDificuldade" class="form-input" required>
+                <option value="Fácil">Fácil</option>
+                <option value="Médio" selected>Médio</option>
+                <option value="Difícil">Difícil</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="espTipo">Destino *</label>
+              <select id="espTipo" class="form-input" onchange="sincronizarEstadoSgcModal()" required>
+                <option value="faixa">Na Minha Faixa (Concluída)</option>
+                <option value="meta">Quero Fazer (Meta futura)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="check-label" style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="espSGC">
+              Especialidade já homologada no Sistema SGC
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="espInstrutor">Instrutor / Avaliador</label>
+              <input type="text" id="espInstrutor" class="form-input" placeholder="Nome do instrutor">
+            </div>
+            <div class="form-field">
+              <label for="espDataConclusao">Data de Conclusão</label>
+              <input type="date" id="espDataConclusao" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="espObs">Observações</label>
+            <input type="text" id="espObs" class="form-input" placeholder="Anotações opcionais">
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="fecharModal('modalEspecialidade')">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btnSalvarModal">Salvar no Meu Perfil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: MEU PERFIL E ALTERAÇÃO DE SENHA
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modalPerfil" role="dialog" aria-modal="true" aria-labelledby="modalPerfilTitle">
+    <div class="modal-window">
+      <div class="modal-head">
+        <h2 id="modalPerfilTitle">Meu Perfil e Segurança da Conta</h2>
+        <button type="button" class="btn-close-modal" onclick="fecharModal('modalPerfil')" aria-label="Fechar janela">
+          <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-content">
+        <form id="formPerfil" class="auth-form" onsubmit="salvarPerfil(event)">
+          <div class="form-field">
+            <label for="perfNome">Nome Completo *</label>
+            <input type="text" id="perfNome" class="form-input" required>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="perfClube">Clube</label>
+              <input type="text" id="perfClube" class="form-input">
+            </div>
+            <div class="form-field">
+              <label for="perfUnidade">Unidade</label>
+              <input type="text" id="perfUnidade" class="form-input">
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="perfCargo">Cargo / Função</label>
+              <input type="text" id="perfCargo" class="form-input">
+            </div>
+            <div class="form-field">
+              <label for="perfSgcCod">Código SGC (Opcional)</label>
+              <input type="text" id="perfSgcCod" class="form-input" placeholder="Ex: SGC-10492">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="perfNascimento">Data de Nascimento</label>
+            <input type="date" id="perfNascimento" class="form-input">
+          </div>
+          <button type="submit" class="btn btn-primary">Salvar Dados do Perfil</button>
+        </form>
+
+        <hr style="border:none; border-top:1px solid var(--slate-200); margin:6px 0;">
+
+        <form id="formSenha" class="auth-form" onsubmit="alterarMinhaSenha(event)">
+          <h3 style="font-size:0.92rem; font-weight:800; color:var(--slate-900);">Alterar Minha Senha de Acesso</h3>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="senhaAtualInput">Senha Atual *</label>
+              <input type="password" id="senhaAtualInput" class="form-input" required>
+            </div>
+            <div class="form-field">
+              <label for="novaSenhaInput">Nova Senha * (mín. 6)</label>
+              <input type="password" id="novaSenhaInput" class="form-input" required minlength="6">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-dark">Atualizar Minha Senha</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Acessível -->
+  <div id="toastContainer" role="status" aria-live="polite">
+    <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastMsg">Operação concluída.</span>
+  </div>
+
+  <script>
+    // Estado Global Isolado da Sessão Atual
+    let currentUser = null;
+    let currentModule = 'especialidades';
+    let currentFilter = 'faixa';
+    let areasCache = [];
+    let catalogoCache = [];
+    let selectedCatalogoIds = new Set();
+    let classesCache = [];
+    let selectedClasseCodigo = 'AMIGO';
+    let toastTimer = null;
+    let sessionEpoch = 0;
+    let sessionAbortController = new AbortController();
+    let authAbortController = null;
+    let authReqSeq = 0;
+    let areasReqSeq = 0;
+    let estatisticasReqSeq = 0;
+    let mestradosReqSeq = 0;
+    let tabelaReqSeq = 0;
+    let catalogoReqSeq = 0;
+    let classesResumoReqSeq = 0;
+    let classeDetalheReqSeq = 0;
+    let cartaoVirtualReqSeq = 0;
+    let editarEspReqSeq = 0;
+    let salvarPerfilReqSeq = 0;
+    let alterarSenhaReqSeq = 0;
+    let salvarEspReqSeq = 0;
+
+    function resetSessionAbortController() {
+      if (sessionAbortController) {
+        sessionAbortController.abort();
+      }
+      sessionAbortController = new AbortController();
+    }
+
+    function createAbortError() {
+      const abortErr = new Error('Requisição cancelada.');
+      abortErr.name = 'AbortError';
+      abortErr.isAborted = true;
+      return abortErr;
+    }
+
+    function cancelAuthRequests() {
+      authReqSeq++;
+      if (authAbortController) {
+        authAbortController.abort();
+        authAbortController = null;
+      }
+    }
+
+    function beginAuthRequest() {
+      cancelAuthRequests();
+      authAbortController = new AbortController();
+      return {
+        reqSeq: authReqSeq,
+        signal: authAbortController.signal
+      };
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, isError = false) {
+      const box = document.getElementById('toastContainer');
+      document.getElementById('toastMsg').innerText = msg;
+      box.style.borderLeftColor = isError ? 'var(--rose-600)' : 'var(--emerald-600)';
+      box.style.display = 'flex';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { box.style.display = 'none'; }, 3800);
+    }
+
+    async function apiFetch(url, options = {}) {
+      const epoch = sessionEpoch;
+      const controller = sessionAbortController;
+      const headers = { ...(options.headers || {}) };
+      if (options.body && !headers['Content-Type']) {
+        headers['Content-Type'] = 'application/json';
+      }
+
+      let signal = controller.signal;
+      if (options.signal) {
+        if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.any === 'function') {
+          signal = AbortSignal.any([controller.signal, options.signal]);
+        } else {
+          const merged = new AbortController();
+          const onAbort = () => merged.abort();
+          if (controller.signal.aborted || options.signal.aborted) {
+            merged.abort();
+          } else {
+            controller.signal.addEventListener('abort', onAbort, { once: true });
+            options.signal.addEventListener('abort', onAbort, { once: true });
+          }
+          signal = merged.signal;
+        }
+      }
+
+      let res;
+      try {
+        res = await fetch(url, { ...options, signal, credentials: 'same-origin', headers });
+      } catch (err) {
+        if (signal.aborted || epoch !== sessionEpoch || (err && err.name === 'AbortError')) {
+          throw createAbortError();
+        }
+        throw err;
+      }
+
+      if (signal.aborted || epoch !== sessionEpoch) {
+        throw createAbortError();
+      }
+
+      let json;
+      try {
+        json = await res.json();
+      } catch (err) {
+        if (signal.aborted || epoch !== sessionEpoch || (err && err.name === 'AbortError')) {
+          throw createAbortError();
+        }
+        json = {
+          sucesso: false,
+          erro: 'Resposta inválida do servidor.'
+        };
+      }
+
+      if (signal.aborted || epoch !== sessionEpoch) {
+        throw createAbortError();
+      }
+
+      if (res.status === 401 && json.nao_autenticado) {
+        if (epoch === sessionEpoch) {
+          const estavaAutenticado = Boolean(currentUser);
+          exibirTelaLogin();
+          if (estavaAutenticado) {
+            showToast('Sessão expirada. Faça login novamente.', true);
+          }
+        }
+        const err = new Error('Sessão expirada. Faça login novamente.');
+        err.isAuthExpired = true;
+        throw err;
+      }
+      return { res, json };
+    }
+
+    // =========================================================================
+    // AUTENTICAÇÃO E GESTÃO DE CONTA
+    // =========================================================================
+
+    function alternarAbaAuth(aba) {
+      cancelAuthRequests();
+      const isLogin = aba === 'login';
+      document.getElementById('tabBtnLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabBtnRegistro').classList.toggle('active', !isLogin);
+      document.getElementById('formLogin').classList.toggle('hidden', !isLogin);
+      document.getElementById('formRegistro').classList.toggle('hidden', isLogin);
+      document.getElementById('authErrorBox').classList.add('hidden');
+    }
+
+    function mostrarErroAuth(msg) {
+      const box = document.getElementById('authErrorBox');
+      box.innerText = msg;
+      box.classList.remove('hidden');
+    }
+
+    function togglePasswordVisibility(inputId) {
+      const inp = document.getElementById(inputId);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function sincronizarAbasPadraoUi() {
+      currentModule = 'especialidades';
+      currentFilter = 'faixa';
+      selectedClasseCodigo = 'AMIGO';
+
+      const mapNav = {
+        especialidades: 'navModEspecialidades',
+        lote: 'navModLote',
+        classes: 'navModClasses',
+        cartao: 'navModCartao'
+      };
+      const mapView = {
+        especialidades: 'viewEspecialidades',
+        lote: 'viewLote',
+        classes: 'viewClasses',
+        cartao: 'viewCartao'
+      };
+      Object.keys(mapNav).forEach(k => {
+        const navEl = document.getElementById(mapNav[k]);
+        const viewEl = document.getElementById(mapView[k]);
+        if (navEl) navEl.classList.toggle('active', k === 'especialidades');
+        if (viewEl) viewEl.classList.toggle('hidden', k !== 'especialidades');
+      });
+
+      document.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
+      const tabFaixa = document.getElementById('tab-faixa');
+      if (tabFaixa) tabFaixa.classList.add('active');
+
+      document.querySelectorAll('.kpi-card').forEach(c => c.classList.remove('active'));
+      const cardFaixa = document.getElementById('cardFaixa');
+      if (cardFaixa) cardFaixa.classList.add('active');
+    }
+
+    function exibirTelaLogin() {
+      currentUser = null;
+      sessionEpoch++;
+      resetSessionAbortController();
+      cancelAuthRequests();
+      areasReqSeq++;
+      estatisticasReqSeq++;
+      mestradosReqSeq++;
+      tabelaReqSeq++;
+      catalogoReqSeq++;
+      classesResumoReqSeq++;
+      classeDetalheReqSeq++;
+      cartaoVirtualReqSeq++;
+      editarEspReqSeq++;
+      salvarPerfilReqSeq++;
+      alterarSenhaReqSeq++;
+      salvarEspReqSeq++;
+      areasCache = [];
+      catalogoCache = [];
+      classesCache = [];
+      selectedCatalogoIds.clear();
+      try { localStorage.removeItem('dvb_auth_token'); } catch (e) {}
+
+      fecharModal('modalEspecialidade');
+      fecharModal('modalPerfil');
+      const formEsp = document.getElementById('formEspecialidade');
+      const formPerf = document.getElementById('formPerfil');
+      const formSenha = document.getElementById('formSenha');
+      const espId = document.getElementById('espId');
+      const espAreaId = document.getElementById('espAreaId');
+      if (formEsp) formEsp.reset();
+      if (espId) espId.value = '';
+      if (espAreaId) espAreaId.innerHTML = '';
+      if (formPerf) formPerf.reset();
+      if (formSenha) formSenha.reset();
+      sincronizarEstadoSgcModal();
+
+      sincronizarAbasPadraoUi();
+
+      const searchInput = document.getElementById('searchInput');
+      const areaFilter = document.getElementById('areaFilter');
+      const diffFilter = document.getElementById('diffFilter');
+      const catSearchInput = document.getElementById('catSearchInput');
+      const catAreaSelect = document.getElementById('catAreaSelect');
+      const catDivisaoSelect = document.getElementById('catDivisaoSelect');
+      const catHideOwned = document.getElementById('catHideOwned');
+      const catalogoSugestoesList = document.getElementById('catalogoSugestoesList');
+      const bulkSelectedCount = document.getElementById('bulkSelectedCount');
+      const bulkTipo = document.getElementById('bulkTipoDestino');
+      const bulkSgc = document.getElementById('bulkSgcCheck');
+      const bulkInst = document.getElementById('bulkInstrutor');
+
+      if (searchInput) searchInput.value = '';
+      if (areaFilter) {
+        areaFilter.innerHTML = '<option value="all">Todas as Áreas</option>';
+        areaFilter.value = 'all';
+      }
+      if (diffFilter) diffFilter.value = 'all';
+      if (catSearchInput) catSearchInput.value = '';
+      if (catAreaSelect) {
+        catAreaSelect.innerHTML = '<option value="all">Todas as 10 Áreas Oficiais</option>';
+        catAreaSelect.value = 'all';
+      }
+      if (catDivisaoSelect) {
+        catDivisaoSelect.innerHTML = '<option value="all">Todas as Divisões</option>';
+        catDivisaoSelect.value = 'all';
+      }
+      if (catHideOwned) catHideOwned.checked = false;
+      if (catalogoSugestoesList) catalogoSugestoesList.innerHTML = '';
+      if (bulkSelectedCount) bulkSelectedCount.innerText = '0';
+      if (bulkTipo) bulkTipo.value = 'faixa';
+      if (bulkSgc) { bulkSgc.checked = true; bulkSgc.disabled = false; }
+      if (bulkInst) bulkInst.value = '';
+      sincronizarEstadoSgcLote();
+
+      [
+        'specialtiesTableBody',
+        'tableHeaderRow',
+        'mestradosContainer',
+        'catalogoAgrupadoContainer',
+        'classesSelectorGrid',
+        'classeDetalheContainer',
+        'cartaoVirtualRender'
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = '';
+      });
+      const emptyState = document.getElementById('emptyState');
+      if (emptyState) emptyState.classList.add('hidden');
+
+      const defaultTexts = {
+        countFaixa: '0',
+        tabCountFaixa: '0',
+        navBadgeFaixa: '0',
+        countSGC: '0',
+        tabCountSGC: '0',
+        countPendentes: '0',
+        tabCountPendentes: '0',
+        countMetas: '0',
+        tabCountMetas: '0',
+        mestradosCount: '0',
+        badgeMestradoDestaque: 'Progresso de Mestrados',
+        navBadgeClasses: '0/7',
+        queryCount: '0',
+        tableSectionTitle: 'Especialidades Concluídas na Minha Faixa',
+        tableSectionSub: 'Ordenação alfabética rigorosa de A a Z',
+        headerUserName: 'Desbravador',
+        headerUserClube: 'Clube de Desbravadores',
+        headerUserUnidade: 'Unidade',
+        headerUserCargo: 'Cargo'
+      };
+      Object.entries(defaultTexts).forEach(([id, txt]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = txt;
+      });
+
+      document.getElementById('authErrorBox').classList.add('hidden');
+      alternarAbaAuth('login');
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+    }
+
+    async function realizarLogin(e) {
+      e.preventDefault();
+      document.getElementById('authErrorBox').classList.add('hidden');
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const epoch = sessionEpoch;
+      const { reqSeq, signal } = beginAuthRequest();
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password }),
+          signal
+        });
+        const json = await res.json();
+        if (signal.aborted || epoch !== sessionEpoch || reqSeq !== authReqSeq) return;
+        if (!json.sucesso) {
+          mostrarErroAuth(json.erro || 'Credenciais inválidas.');
+          return;
+        }
+        try { localStorage.removeItem('dvb_auth_token'); } catch (err) {}
+        currentUser = json.usuario;
+        document.getElementById('formLogin').reset();
+        const sessaoIniciada = await iniciarSessaoAutenticada();
+        if (sessaoIniciada) {
+          showToast(json.mensagem);
+        }
+      } catch (err) {
+        if ((err && (err.name === 'AbortError' || err.isAborted)) || signal.aborted || epoch !== sessionEpoch || reqSeq !== authReqSeq) return;
+        mostrarErroAuth('Não foi possível conectar ao servidor local.');
+      }
+    }
+
+    async function realizarCadastro(e) {
+      e.preventDefault();
+      document.getElementById('authErrorBox').classList.add('hidden');
+      cancelAuthRequests();
+      const senha = document.getElementById('regSenha').value;
+      const conf = document.getElementById('regSenhaConf').value;
+      if (senha !== conf) {
+        mostrarErroAuth('A confirmação de senha não confere.');
+        return;
+      }
+
+      const payload = {
+        nome_completo: document.getElementById('regNome').value.trim(),
+        username: document.getElementById('regUsername').value.trim(),
+        data_nascimento: document.getElementById('regNascimento').value,
+        clube: document.getElementById('regClube').value.trim(),
+        unidade: document.getElementById('regUnidade').value.trim(),
+        cargo: document.getElementById('regCargo').value,
+        password: senha
+      };
+      const epoch = sessionEpoch;
+      const { reqSeq, signal } = beginAuthRequest();
+
+      try {
+        const res = await fetch('/api/auth/registrar', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal
+        });
+        const json = await res.json();
+        if (signal.aborted || epoch !== sessionEpoch || reqSeq !== authReqSeq) return;
+        if (!json.sucesso) {
+          mostrarErroAuth(json.erro || 'Erro ao criar conta.');
+          return;
+        }
+        try { localStorage.removeItem('dvb_auth_token'); } catch (err) {}
+        currentUser = json.usuario;
+        document.getElementById('formRegistro').reset();
+        const sessaoIniciada = await iniciarSessaoAutenticada();
+        if (sessaoIniciada) {
+          showToast('Conta criada! Bem-vindo(a) ao sistema do clube.');
+        }
+      } catch (err) {
+        if ((err && (err.name === 'AbortError' || err.isAborted)) || signal.aborted || epoch !== sessionEpoch || reqSeq !== authReqSeq) return;
+        mostrarErroAuth('Falha de comunicação com o servidor.');
+      }
+    }
+
+    async function realizarLogout() {
+      const epoch = sessionEpoch;
+      try {
+        await apiFetch('/api/auth/logout', { method: 'POST' });
+      } catch (e) {}
+      if (epoch !== sessionEpoch) return;
+      try { localStorage.removeItem('dvb_auth_token'); } catch (e) {}
+      selectedCatalogoIds.clear();
+      exibirTelaLogin();
+      showToast('Você saiu da sua conta com segurança.');
+    }
+
+    function atualizarHeaderUsuario() {
+      if (!currentUser) return;
+      document.getElementById('headerUserName').innerText = currentUser.nome_completo;
+      document.getElementById('headerUserClube').innerText = currentUser.clube || 'Clube de Desbravadores';
+      document.getElementById('headerUserUnidade').innerText = currentUser.unidade || 'Sem unidade informada';
+      document.getElementById('headerUserCargo').innerText = currentUser.cargo || 'Desbravador';
+    }
+
+    function abrirModalPerfil() {
+      if (!currentUser) return;
+      salvarPerfilReqSeq++;
+      alterarSenhaReqSeq++;
+      document.getElementById('perfNome').value = currentUser.nome_completo || '';
+      document.getElementById('perfClube').value = currentUser.clube || '';
+      document.getElementById('perfUnidade').value = currentUser.unidade || '';
+      document.getElementById('perfCargo').value = currentUser.cargo || '';
+      document.getElementById('perfSgcCod').value = currentUser.codigo_sgc || '';
+      document.getElementById('perfNascimento').value = currentUser.data_nascimento || '';
+      document.getElementById('formSenha').reset();
+      document.getElementById('modalPerfil').style.display = 'flex';
+    }
+
+    async function salvarPerfil(e) {
+      e.preventDefault();
+      const epoch = sessionEpoch;
+      const reqSeq = ++salvarPerfilReqSeq;
+      const body = {
+        nome_completo: document.getElementById('perfNome').value.trim(),
+        clube: document.getElementById('perfClube').value.trim(),
+        unidade: document.getElementById('perfUnidade').value.trim(),
+        cargo: document.getElementById('perfCargo').value.trim(),
+        codigo_sgc: document.getElementById('perfSgcCod').value.trim(),
+        data_nascimento: document.getElementById('perfNascimento').value
+      };
+      try {
+        const { json } = await apiFetch('/api/perfil', { method: 'PUT', body: JSON.stringify(body) });
+        if (epoch !== sessionEpoch || reqSeq !== salvarPerfilReqSeq || !currentUser) return;
+        if (json.sucesso) {
+          currentUser = json.usuario;
+          atualizarHeaderUsuario();
+          fecharModal('modalPerfil', { invalidateInFlightSave: false });
+          showToast(json.mensagem);
+          if (currentModule === 'cartao') carregarCartaoVirtual();
+        } else {
+          showToast(json.erro || 'Não foi possível atualizar o perfil.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && reqSeq === salvarPerfilReqSeq && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Falha ao atualizar perfil.', true);
+        }
+      }
+    }
+
+    async function alterarMinhaSenha(e) {
+      e.preventDefault();
+      const epoch = sessionEpoch;
+      const reqSeq = ++alterarSenhaReqSeq;
+      const senha_atual = document.getElementById('senhaAtualInput').value;
+      const nova_senha = document.getElementById('novaSenhaInput').value;
+      try {
+        const { json } = await apiFetch('/api/perfil/senha', {
+          method: 'POST',
+          body: JSON.stringify({ senha_atual, nova_senha })
+        });
+        if (epoch !== sessionEpoch || !currentUser) return;
+        if (json.sucesso) {
+          document.getElementById('formSenha').reset();
+          fecharModal('modalPerfil', { invalidateInFlightSave: false });
+          exibirTelaLogin();
+          showToast(json.mensagem || 'Senha alterada. Faça login novamente.');
+        } else if (reqSeq === alterarSenhaReqSeq) {
+          showToast(json.erro || 'Não foi possível alterar a senha.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && reqSeq === alterarSenhaReqSeq && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Falha ao alterar a senha.', true);
+        }
+      }
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO ENTRE OS 4 MÓDULOS
+    // =========================================================================
+
+    async function alternarModulo(mod) {
+      const epoch = sessionEpoch;
+      currentModule = mod;
+      const mapNav = {
+        especialidades: 'navModEspecialidades',
+        lote: 'navModLote',
+        classes: 'navModClasses',
+        cartao: 'navModCartao'
+      };
+      const mapView = {
+        especialidades: 'viewEspecialidades',
+        lote: 'viewLote',
+        classes: 'viewClasses',
+        cartao: 'viewCartao'
+      };
+
+      Object.keys(mapNav).forEach(k => {
+        document.getElementById(mapNav[k]).classList.toggle('active', k === mod);
+        document.getElementById(mapView[k]).classList.toggle('hidden', k !== mod);
+      });
+
+      try {
+        if (mod === 'especialidades') {
+          await Promise.all([carregarEstatisticas(), carregarMestrados(), carregarTabela()]);
+        } else if (mod === 'lote') {
+          await carregarCatalogoCompleto();
+        } else if (mod === 'classes') {
+          await Promise.all([carregarClassesResumo(), carregarDetalheClasse(selectedClasseCodigo)]);
+        } else if (mod === 'cartao') {
+          await carregarCartaoVirtual();
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao carregar dados do módulo.', true);
+        }
+      }
+    }
+
+    // =========================================================================
+    // MÓDULO 1: ESPECIALIDADES E MESTRADOS
+    // =========================================================================
+
+    function handleCardKey(e, type) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setFilter(type);
+      }
+    }
+
+    function setFilter(filterType) {
+      currentFilter = filterType;
+      document.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById(`tab-${filterType}`);
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.kpi-card').forEach(c => c.classList.remove('active'));
+      if (filterType === 'faixa') document.getElementById('cardFaixa').classList.add('active');
+      else if (filterType === 'sgc') document.getElementById('cardSGC').classList.add('active');
+      else if (filterType === 'pendentes-sgc') document.getElementById('cardPendentes').classList.add('active');
+      else if (filterType === 'metas') document.getElementById('cardMetas').classList.add('active');
+
+      carregarTabela();
+    }
+
+    async function carregarAreas() {
+      const epoch = sessionEpoch;
+      const reqSeq = ++areasReqSeq;
+      try {
+        const { json } = await apiFetch('/api/areas');
+        if (epoch !== sessionEpoch || reqSeq !== areasReqSeq || !currentUser) return;
+        if (json.sucesso) {
+          areasCache = json.dados;
+          const selFiltro = document.getElementById('areaFilter');
+          const selCat = document.getElementById('catAreaSelect');
+          const selModal = document.getElementById('espAreaId');
+
+          const currentSel = selFiltro.value || 'all';
+          const currentCatArea = selCat.value || 'all';
+          const currentModalArea = selModal.value;
+
+          selFiltro.innerHTML = '<option value="all">Todas as Áreas</option>';
+          selCat.innerHTML = '<option value="all">Todas as 10 Áreas Oficiais</option>';
+          selModal.innerHTML = '';
+
+          areasCache.forEach(a => {
+            selFiltro.innerHTML += `<option value="${escapeHtml(a.nome)}">${escapeHtml(a.nome)} (${a.total_faixa || 0})</option>`;
+            selCat.innerHTML += `<option value="${escapeHtml(a.nome)}">${escapeHtml(a.nome)} (${a.total_catalogo} no catálogo)</option>`;
+            selModal.innerHTML += `<option value="${a.id}">${escapeHtml(a.nome)}</option>`;
+          });
+
+          selFiltro.value = Array.from(selFiltro.options).some(o => o.value === currentSel) ? currentSel : 'all';
+          selCat.value = Array.from(selCat.options).some(o => o.value === currentCatArea) ? currentCatArea : 'all';
+          if (currentModalArea && Array.from(selModal.options).some(o => o.value === currentModalArea)) {
+            selModal.value = currentModalArea;
+          }
+        } else {
+          showToast(json.erro || 'Não foi possível carregar as áreas.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && reqSeq === areasReqSeq && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao carregar áreas.', true);
+        }
+      }
+    }
+
+    async function carregarEstatisticas() {
+      const epoch = sessionEpoch;
+      const reqSeq = ++estatisticasReqSeq;
+      try {
+        const { json } = await apiFetch('/api/estatisticas');
+        if (epoch !== sessionEpoch || reqSeq !== estatisticasReqSeq || !currentUser) return;
+        if (json.sucesso) {
+          const d = json.dados;
+          document.getElementById('countFaixa').innerText = d.total_faixa;
+          document.getElementById('tabCountFaixa').innerText = d.total_faixa;
+          document.getElementById('navBadgeFaixa').innerText = d.total_faixa;
+
+          document.getElementById('countSGC').innerText = d.homologadas_sgc;
+          document.getElementById('tabCountSGC').innerText = d.homologadas_sgc;
+
+          document.getElementById('countPendentes').innerText = d.pendentes_sgc;
+          document.getElementById('tabCountPendentes').innerText = d.pendentes_sgc;
+
+          document.getElementById('countMetas').innerText = d.metas_ativas;
+          document.getElementById('tabCountMetas').innerText = d.metas_ativas;
+
+          document.getElementById('mestradosCount').innerText = d.mestrados_conquistados;
+          document.getElementById('navBadgeClasses').innerText = `${d.classes_investidas}/7`;
+
+          if (d.mestrado_saude_progresso) {
+            const p = d.mestrado_saude_progresso;
+            document.getElementById('badgeMestradoDestaque').innerText = `${p.nome}: ${p.concluidas}/${p.necessarias} concluídas`;
+          }
+        } else {
+          showToast(json.erro || 'Não foi possível carregar as estatísticas.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && reqSeq === estatisticasReqSeq && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao carregar estatísticas.', true);
+        }
+      }
+    }
+
+    async function carregarMestrados() {
+      const epoch = sessionEpoch;
+      const reqSeq = ++mestradosReqSeq;
+      try {
+        const { json } = await apiFetch('/api/mestrados');
+        if (epoch !== sessionEpoch || reqSeq !== mestradosReqSeq || !currentUser) return;
+        if (json.sucesso) {
+          const container = document.getElementById('mestradosContainer');
+          container.innerHTML = '';
+          json.dados.forEach(m => {
+            let stateClass = 'neutro';
+            let statusLabel = `${m.concluidas} de ${m.requisito_qtd} concluídas`;
+            if (m.conquistado) {
+              stateClass = 'conquistado';
+              statusLabel = `Conquistado na Faixa (${m.concluidas}/${m.requisito_qtd})`;
+            } else if (m.concluidas >= 4) {
+              stateClass = 'andamento';
+              statusLabel = `Em andamento: ${m.concluidas}/${m.requisito_qtd} (Faltam ${m.faltam})`;
+            }
+
+            const div = document.createElement('div');
+            div.className = `mestrado-item ${stateClass}`;
+            div.innerHTML = `
+              <div class="mestrado-nome">${escapeHtml(m.nome)}</div>
+              <div class="mestrado-meta">${escapeHtml(statusLabel)}</div>
+            `;
+            container.appendChild(div);
+          });
+        } else {
+          showToast(json.erro || 'Não foi possível carregar os mestrados.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && reqSeq === mestradosReqSeq && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao carregar mestrados.', true);
+        }
+      }
+    }
+
+    async function carregarTabela() {
+      const epoch = sessionEpoch;
+      const reqSeq = ++tabelaReqSeq;
+      const query = document.getElementById('searchInput').value.trim();
+      const area = document.getElementById('areaFilter').value;
+      const diff = document.getElementById('diffFilter').value;
+
+      let url = '/api/especialidades?';
+      if (currentFilter === 'metas') {
+        url += 'tipo=meta';
+      } else {
+        url += 'tipo=faixa';
+        if (currentFilter === 'sgc') url += '&sgc=true';
+        else if (currentFilter === 'pendentes-sgc') url += '&sgc=false';
+      }
+
+      if (area !== 'all') url += `&area=${encodeURIComponent(area)}`;
+      if (diff !== 'all') url += `&dificuldade=${encodeURIComponent(diff)}`;
+      if (query) url += `&busca=${encodeURIComponent(query)}`;
+
+      try {
+        const { json } = await apiFetch(url);
+        if (epoch !== sessionEpoch || reqSeq !== tabelaReqSeq || !currentUser) return;
+        if (json.sucesso) {
+          renderTabela(json.dados);
+          document.getElementById('queryCount').innerText = json.total;
+        } else {
+          showToast(json.erro || 'Não foi possível carregar as especialidades.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && reqSeq === tabelaReqSeq && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao carregar especialidades.', true);
+        }
+      }
+    }
+
+    function getDiffBadgeClass(diff) {
+      if (diff === 'Fácil') return 'badge-diff-facil';
+      if (diff === 'Difícil') return 'badge-diff-dificil';
+      return 'badge-diff-medio';
+    }
+
+    function renderTabela(items) {
+      const theadRow = document.getElementById('tableHeaderRow');
+      const tbody = document.getElementById('specialtiesTableBody');
+      const emptyState = document.getElementById('emptyState');
+      tbody.innerHTML = '';
+
+      if (currentFilter === 'metas') {
+        document.getElementById('tableSectionTitle').innerText = 'Metas de Estudo (Quero Fazer)';
+        document.getElementById('tableSectionSub').innerText = 'Lista estritamente separada das especialidades já conquistadas na faixa';
+      } else if (currentFilter === 'sgc') {
+        document.getElementById('tableSectionTitle').innerText = 'Especialidades Homologadas no Sistema SGC';
+        document.getElementById('tableSectionSub').innerText = 'Especialidades confirmadas no registro oficial do clube';
+      } else if (currentFilter === 'pendentes-sgc') {
+        document.getElementById('tableSectionTitle').innerText = 'Especialidades na Faixa sem Cadastro no SGC';
+        document.getElementById('tableSectionSub').innerText = 'Insígnias conquistadas que aguardam lançamento na secretaria';
+      } else {
+        document.getElementById('tableSectionTitle').innerText = 'Especialidades Concluídas na Minha Faixa';
+        document.getElementById('tableSectionSub').innerText = 'Ordenadas em ordem alfabética rigorosa de A a Z';
+      }
+
+      if (items.length === 0) {
+        theadRow.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      if (currentFilter === 'metas') {
+        theadRow.innerHTML = `
+          <th scope="col" style="width:48px;">#</th>
+          <th scope="col">Especialidade</th>
+          <th scope="col">Código</th>
+          <th scope="col">Nível</th>
+          <th scope="col">Área Oficial</th>
+          <th scope="col">Material / Observação</th>
+          <th scope="col">Ações</th>
+        `;
+
+        items.forEach(item => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td data-label="#" style="font-weight:700; color:var(--slate-600);">${item.numero_ordem}</td>
+            <td data-label="Especialidade"><strong>${escapeHtml(item.nome)}</strong></td>
+            <td data-label="Código"><code>${escapeHtml(item.codigo_dsa || '-')}</code></td>
+            <td data-label="Nível"><span class="badge ${getDiffBadgeClass(item.dificuldade)}">${escapeHtml(item.dificuldade)}</span></td>
+            <td data-label="Área Oficial"><span class="badge badge-area">${escapeHtml(item.area_nome)}</span></td>
+            <td data-label="Material / Observação">
+              ${item.arquivo_docx && /^02_CADERNOS_MANUSCRITOS\/[A-Za-z0-9_.-]+\.docx$/.test(item.arquivo_docx)
+                ? `<a href="${escapeHtml(item.arquivo_docx)}" download class="btn-row btn-row-doc">Baixar Caderno Word (.docx)</a>`
+                : `<span style="font-size:0.8rem; color:var(--slate-600);">${escapeHtml(item.observacoes || 'Meta de estudo')}</span>`}
+            </td>
+            <td data-label="Ações">
+              <div class="action-group">
+                <button type="button" class="btn-row btn-row-promote" onclick="concluirMeta(${item.id})">Concluir Meta</button>
+                <button type="button" class="btn-row" onclick="editarEspecialidade(${item.id})">Editar</button>
+                <button type="button" class="btn-row btn-row-delete" data-nome="${escapeHtml(item.nome)}" onclick="excluirEspecialidade(${item.id}, this.dataset.nome)">Excluir</button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } else {
+        theadRow.innerHTML = `
+          <th scope="col" style="width:48px;">#</th>
+          <th scope="col">Especialidade</th>
+          <th scope="col">Código</th>
+          <th scope="col">Nível</th>
+          <th scope="col">Área Oficial</th>
+          <th scope="col">No SGC?</th>
+          <th scope="col">Situação</th>
+          <th scope="col">Ações</th>
+        `;
+
+        items.forEach(item => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td data-label="#" style="font-weight:700; color:var(--slate-600);">${item.numero_ordem}</td>
+            <td data-label="Especialidade"><strong>${escapeHtml(item.nome)}</strong></td>
+            <td data-label="Código"><code>${escapeHtml(item.codigo_dsa || '-')}</code></td>
+            <td data-label="Nível"><span class="badge ${getDiffBadgeClass(item.dificuldade)}">${escapeHtml(item.dificuldade)}</span></td>
+            <td data-label="Área Oficial"><span class="badge badge-area">${escapeHtml(item.area_nome)}</span></td>
+            <td data-label="No SGC?"><span class="badge ${item.no_sgc ? 'badge-sgc-sim' : 'badge-sgc-nao'}">${item.no_sgc ? 'Sim' : 'Não'}</span></td>
+            <td data-label="Situação">
+              <div class="td-stack">
+                <span class="badge ${item.no_sgc ? 'badge-sgc-sim' : 'badge-sgc-nao'}">
+                  ${item.no_sgc ? 'Regular no SGC' : 'Pendente no SGC'}
+                </span>
+                ${item.instrutor ? `<div style="font-size:0.78rem; color:var(--slate-600); margin-top:2px;">Instrutor: ${escapeHtml(item.instrutor)}</div>` : ''}
+              </div>
+            </td>
+            <td data-label="Ações">
+              <div class="action-group">
+                <button type="button" class="btn-row" onclick="alternarHomologacao(${item.id})">
+                  ${item.no_sgc ? 'Desfazer SGC' : 'Homologar SGC'}
+                </button>
+                <button type="button" class="btn-row" onclick="editarEspecialidade(${item.id})">Editar</button>
+                <button type="button" class="btn-row btn-row-delete" data-nome="${escapeHtml(item.nome)}" onclick="excluirEspecialidade(${item.id}, this.dataset.nome)">Excluir</button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    function limparFiltros() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('areaFilter').value = 'all';
+      document.getElementById('diffFilter').value = 'all';
+      carregarTabela();
+    }
+
+    async function alternarHomologacao(id) {
+      const epoch = sessionEpoch;
+      try {
+        const { json } = await apiFetch(`/api/especialidades/${id}/homologar`, { method: 'POST' });
+        if (epoch !== sessionEpoch || !currentUser) return;
+        if (json.sucesso) {
+          showToast(json.mensagem);
+          await Promise.all([carregarEstatisticas(), carregarTabela()]);
+        } else {
+          showToast(json.erro || 'Não foi possível alterar a homologação SGC.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao alterar homologação SGC.', true);
+        }
+      }
+    }
+
+    async function concluirMeta(id) {
+      if (!confirm('Confirmar conclusão desta especialidade e movê-la para sua Faixa?')) return;
+      const epoch = sessionEpoch;
+      try {
+        const { json } = await apiFetch(`/api/especialidades/${id}/concluir-meta`, { method: 'POST' });
+        if (epoch !== sessionEpoch || !currentUser) return;
+        if (json.sucesso) {
+          showToast(json.mensagem);
+          await Promise.all([carregarAreas(), carregarEstatisticas(), carregarMestrados(), carregarTabela()]);
+        } else {
+          showToast(json.erro || 'Não foi possível concluir a meta.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao concluir a meta.', true);
+        }
+      }
+    }
+
+    async function excluirEspecialidade(id, nome) {
+      if (!confirm(`Deseja remover '${nome}' do seu repertório?`)) return;
+      const epoch = sessionEpoch;
+      try {
+        const { json } = await apiFetch(`/api/especialidades/${id}`, { method: 'DELETE' });
+        if (epoch !== sessionEpoch || !currentUser) return;
+        if (json.sucesso) {
+          showToast(json.mensagem);
+          await Promise.all([carregarAreas(), carregarEstatisticas(), carregarMestrados(), carregarTabela()]);
+        } else {
+          showToast(json.erro || 'Não foi possível remover a especialidade.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao remover especialidade.', true);
+        }
+      }
+    }
+
+    // =========================================================================
+    // MÓDULO 2: SELEÇÃO MÚLTIPLA EM LOTE (CATÁLOGO POR ÁREAS E DIVISÕES)
+    // =========================================================================
+
+    async function carregarCatalogoCompleto() {
+      const epoch = sessionEpoch;
+      const reqSeq = ++catalogoReqSeq;
+      try {
+        const { json } = await apiFetch('/api/catalogo');
+        if (epoch !== sessionEpoch || reqSeq !== catalogoReqSeq || !currentUser || currentModule !== 'lote') return;
+        if (json.sucesso) {
+          catalogoCache = json.dados;
+          // Popular datalist de autocompletar nativo do input search
+          const dl = document.getElementById('catalogoSugestoesList');
+          dl.innerHTML = catalogoCache.map(c => `<option value="${escapeHtml(c.nome)}">${escapeHtml(c.area_nome)} - ${escapeHtml(c.divisao)}</option>`).join('');
+          atualizarDivisoesCatalogo();
+          renderizarCatalogoLote();
+        } else {
+          showToast(json.erro || 'Não foi possível carregar o catálogo.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && reqSeq === catalogoReqSeq && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser && currentModule === 'lote') {
+          showToast(err.message || 'Erro ao carregar o catálogo.', true);
+        }
+      }
+    }
+
+    function atualizarDivisoesCatalogo() {
+      const areaSel = document.getElementById('catAreaSelect').value;
+      const divSel = document.getElementById('catDivisaoSelect');
+      const currentDiv = divSel.value || 'all';
+      const setDiv = new Set();
+
+      catalogoCache.forEach(item => {
+        if (areaSel === 'all' || item.area_nome === areaSel) {
+          setDiv.add(item.divisao);
+        }
+      });
+
+      divSel.innerHTML = '<option value="all">Todas as Divisões</option>';
+      Array.from(setDiv).sort((a, b) => a.localeCompare(b, 'pt-BR')).forEach(d => {
+        divSel.innerHTML += `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`;
+      });
+
+      divSel.value = Array.from(divSel.options).some(o => o.value === currentDiv) ? currentDiv : 'all';
+    }
+
+    function sincronizarEstadoSgcModal() {
+      const tipoEl = document.getElementById('espTipo');
+      const sgcEl = document.getElementById('espSGC');
+      if (!tipoEl || !sgcEl) return;
+      const isMeta = tipoEl.value === 'meta';
+      if (isMeta) sgcEl.checked = false;
+      sgcEl.disabled = isMeta;
+      const lbl = sgcEl.closest('label');
+      if (lbl) lbl.style.cursor = isMeta ? 'not-allowed' : 'pointer';
+    }
+
+    function sincronizarEstadoSgcLote() {
+      const tipoEl = document.getElementById('bulkTipoDestino');
+      const sgcEl = document.getElementById('bulkSgcCheck');
+      if (!tipoEl || !sgcEl) return;
+      const isMeta = tipoEl.value === 'meta';
+      if (isMeta) sgcEl.checked = false;
+      sgcEl.disabled = isMeta;
+      const lbl = sgcEl.closest('label');
+      if (lbl) {
+        lbl.style.cursor = isMeta ? 'not-allowed' : 'pointer';
+        lbl.style.color = isMeta ? 'var(--slate-300)' : '';
+      }
+    }
+
+    function toggleSelecaoItemLote(id, checked) {
+      if (checked) selectedCatalogoIds.add(Number(id));
+      else selectedCatalogoIds.delete(Number(id));
+      document.getElementById('bulkSelectedCount').innerText = selectedCatalogoIds.size;
+
+      const card = document.getElementById(`catCard-${id}`);
+      if (card) card.classList.toggle('selected', checked);
+    }
+
+    function selecionarTodaAreaVisivel(areaNome, marcar) {
+      const filtrados = obterItensCatalogoFiltrados().filter(x => x.area_nome === areaNome && x.status_usuario !== 'faixa');
+      filtrados.forEach(item => {
+        if (marcar) selectedCatalogoIds.add(item.id);
+        else selectedCatalogoIds.delete(item.id);
+      });
+      document.getElementById('bulkSelectedCount').innerText = selectedCatalogoIds.size;
+      renderizarCatalogoLote();
+    }
+
+    function limparSelecaoLote() {
+      selectedCatalogoIds.clear();
+      document.getElementById('bulkSelectedCount').innerText = '0';
+      sincronizarEstadoSgcLote();
+      renderizarCatalogoLote();
+    }
+
+    function obterItensCatalogoFiltrados() {
+      const busca = document.getElementById('catSearchInput').value.trim().toLowerCase();
+      const area = document.getElementById('catAreaSelect').value;
+      const divisao = document.getElementById('catDivisaoSelect').value;
+      const hideOwned = document.getElementById('catHideOwned').checked;
+
+      return catalogoCache.filter(item => {
+        if (area !== 'all' && item.area_nome !== area) return false;
+        if (divisao !== 'all' && item.divisao !== divisao) return false;
+        if (hideOwned && item.status_usuario === 'faixa') return false;
+        if (busca) {
+          const alvo = `${item.nome} ${item.codigo_dsa} ${item.area_nome} ${item.divisao}`.toLowerCase();
+          if (!alvo.includes(busca)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderizarCatalogoLote() {
+      const container = document.getElementById('catalogoAgrupadoContainer');
+      const itens = obterItensCatalogoFiltrados();
+      document.getElementById('bulkSelectedCount').innerText = selectedCatalogoIds.size;
+
+      if (itens.length === 0) {
+        container.innerHTML = `
+          <div class="section-card empty-state">
+            <h3>Nenhuma especialidade encontrada com este filtro</h3>
+            <p>Altere o termo de busca ou cadastre uma nova especialidade personalizada.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Agrupar por Área -> Divisão
+      const areasMap = new Map();
+      itens.forEach(item => {
+        if (!areasMap.has(item.area_nome)) {
+          areasMap.set(item.area_nome, {
+            nome: item.area_nome,
+            cor: item.area_cor,
+            divisoes: new Map()
+          });
+        }
+        const areaObj = areasMap.get(item.area_nome);
+        if (!areaObj.divisoes.has(item.divisao)) {
+          areaObj.divisoes.set(item.divisao, []);
+        }
+        areaObj.divisoes.get(item.divisao).push(item);
+      });
+
+      let html = '';
+      areasMap.forEach(areaObj => {
+        let totalArea = 0;
+        areaObj.divisoes.forEach(arr => { totalArea += arr.length; });
+
+        html += `
+          <div class="catalog-Area-block">
+            <div class="catalog-area-header">
+              <div class="catalog-area-title">
+                <span class="area-color-dot" style="background:${escapeHtml(areaObj.cor)};"></span>
+                ${escapeHtml(areaObj.nome)}
+                <span class="badge badge-area">${totalArea} especialidade(s)</span>
+              </div>
+              <div class="catalog-area-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" data-area="${escapeHtml(areaObj.nome)}" onclick="selecionarTodaAreaVisivel(this.dataset.area, true)">Marcar disponíveis da área</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-area="${escapeHtml(areaObj.nome)}" onclick="selecionarTodaAreaVisivel(this.dataset.area, false)">Desmarcar área</button>
+              </div>
+            </div>
+        `;
+
+        areaObj.divisoes.forEach((listaDiv, nomeDiv) => {
+          html += `
+            <div class="catalog-division-group">
+              <div class="catalog-division-title">
+                <span>Divisão: ${escapeHtml(nomeDiv)}</span>
+                <span>${listaDiv.length} item(ns)</span>
+              </div>
+              <div class="catalog-items-grid">
+          `;
+
+          listaDiv.forEach(esp => {
+            const jaNaFaixa = esp.status_usuario === 'faixa';
+            const jaNaMeta = esp.status_usuario === 'meta';
+            const checked = selectedCatalogoIds.has(esp.id);
+            const cardClasses = [
+              'catalog-check-card',
+              checked ? 'selected' : '',
+              jaNaFaixa ? 'owned' : ''
+            ].filter(Boolean).join(' ');
+
+            html += `
+              <label class="${cardClasses}" id="catCard-${esp.id}">
+                <input
+                  type="checkbox"
+                  ${jaNaFaixa ? 'disabled' : ''}
+                  ${checked ? 'checked' : ''}
+                  onchange="toggleSelecaoItemLote(${esp.id}, this.checked)"
+                >
+                <div class="catalog-item-info">
+                  <div class="catalog-item-name">${escapeHtml(esp.nome)}</div>
+                  <div class="catalog-item-sub">
+                    <code>${escapeHtml(esp.codigo_dsa)}</code>
+                    <span>&bull;</span>
+                    <span>${escapeHtml(esp.dificuldade)}</span>
+                    ${jaNaFaixa ? '<span class="badge badge-sgc-sim">Já na Faixa</span>' : ''}
+                    ${jaNaMeta ? '<span class="badge badge-diff-medio">Nas Metas</span>' : ''}
+                  </div>
+                </div>
+              </label>
+            `;
+          });
+
+          html += `</div></div>`;
+        });
+
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    async function salvarEspecialidadesEmLote() {
+      if (selectedCatalogoIds.size === 0) {
+        showToast('Marque pelo menos uma especialidade nas caixas de seleção antes de salvar.', true);
+        return;
+      }
+
+      const epoch = sessionEpoch;
+      const tipoDestino = document.getElementById('bulkTipoDestino').value;
+      const payload = {
+        catalogo_ids: Array.from(selectedCatalogoIds),
+        tipo: tipoDestino,
+        no_sgc: tipoDestino === 'meta' ? false : document.getElementById('bulkSgcCheck').checked,
+        instrutor: document.getElementById('bulkInstrutor').value.trim()
+      };
+
+      try {
+        const { json } = await apiFetch('/api/especialidades/lote', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        if (epoch !== sessionEpoch || !currentUser) return;
+        if (json.sucesso) {
+          selectedCatalogoIds.clear();
+          document.getElementById('bulkInstrutor').value = '';
+          showToast(json.mensagem);
+          await carregarAreas();
+          if (epoch !== sessionEpoch || !currentUser) return;
+          await carregarEstatisticas();
+          if (epoch !== sessionEpoch || !currentUser) return;
+          await carregarCatalogoCompleto();
+        } else {
+          showToast(json.erro || 'Erro ao cadastrar em lote.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao cadastrar em lote.', true);
+        }
+      }
+    }
+
+    // =========================================================================
+    // MÓDULO 3: CLASSES E REQUISITOS OFICIAIS
+    // =========================================================================
+
+    async function carregarClassesResumo() {
+      const epoch = sessionEpoch;
+      const reqSeq = ++classesResumoReqSeq;
+      try {
+        const { json } = await apiFetch('/api/classes');
+        if (epoch !== sessionEpoch || reqSeq !== classesResumoReqSeq || !currentUser || currentModule !== 'classes') return;
+        if (!json.sucesso) {
+          showToast(json.erro || 'Não foi possível carregar o resumo das classes.', true);
+          return;
+        }
+
+        classesCache = json.dados;
+        const grid = document.getElementById('classesSelectorGrid');
+        grid.innerHTML = '';
+
+        classesCache.forEach(c => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.codigo = c.codigo;
+          btn.className = `class-pill-card ${c.codigo === selectedClasseCodigo ? 'active' : ''}`;
+          btn.style.borderTopColor = c.cor;
+          btn.onclick = async () => {
+            const clickEpoch = sessionEpoch;
+            selectedClasseCodigo = c.codigo;
+            grid.querySelectorAll('.class-pill-card').forEach(el => {
+              el.classList.toggle('active', el.dataset.codigo === c.codigo);
+            });
+            try {
+              await Promise.all([carregarClassesResumo(), carregarDetalheClasse(c.codigo)]);
+            } catch (err) {
+              if (clickEpoch === sessionEpoch && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+                showToast(err.message || 'Erro ao carregar dados da classe.', true);
+              }
+            }
+          };
+
+          btn.innerHTML = `
+            <div class="class-pill-header">
+              <span class="class-pill-name">${escapeHtml(c.nome)}</span>
+              <span class="class-pill-age">${c.idade_minima}+ anos</span>
+            </div>
+            <div class="class-pill-adv">${escapeHtml(c.nome_avancada)}</div>
+            <div class="mini-progress-track">
+              <div class="mini-progress-fill" style="width:${c.regular.percentual}%; background:${escapeHtml(c.cor)};"></div>
+            </div>
+            <div class="class-pill-stats">
+              <span>Regular: ${c.regular.percentual}%</span>
+              <span>${c.regular.investido ? 'Investido' : `${c.regular.concluidos}/${c.regular.total}`}</span>
+            </div>
+            <div class="class-pill-stats class-pill-stats-adv">
+              <span>Avançada: ${c.avancada.percentual}%</span>
+              <span>${c.avancada.investido ? 'Investido' : `${c.avancada.concluidos}/${c.avancada.total}`}</span>
+            </div>
+            ${c.avancada.investido && c.avancada.data_investidura
+              ? `<div class="class-pill-stats"><span>Inv. Avançada: ${escapeHtml(c.avancada.data_investidura)}</span></div>`
+              : ''}
+          `;
+          grid.appendChild(btn);
+        });
+      } catch (err) {
+        if (epoch === sessionEpoch && reqSeq === classesResumoReqSeq && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser && currentModule === 'classes') {
+          showToast(err.message || 'Erro ao carregar o resumo das classes.', true);
+        }
+      }
+    }
+
+    async function carregarDetalheClasse(codigo) {
+      const epoch = sessionEpoch;
+      const reqSeq = ++classeDetalheReqSeq;
+      try {
+        const { json } = await apiFetch(`/api/classes/${encodeURIComponent(codigo)}`);
+        if (epoch !== sessionEpoch || reqSeq !== classeDetalheReqSeq || !currentUser || currentModule !== 'classes' || codigo !== selectedClasseCodigo) {
+          return;
+        }
+        if (!json.sucesso) {
+          showToast(json.erro || 'Não foi possível carregar os detalhes da classe.', true);
+          return;
+        }
+        const c = json.dados;
+        const container = document.getElementById('classeDetalheContainer');
+
+        let html = `
+          <section class="section-card" style="border-top: 4px solid ${escapeHtml(c.cor)};">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title" style="font-size:1.15rem;">
+                  Classe de ${escapeHtml(c.nome)} &amp; ${escapeHtml(c.nome_avancada)} (${c.idade_minima}+ anos)
+                </h2>
+                <p style="font-size:0.84rem; color:var(--slate-600); margin-top:2px;">${escapeHtml(c.descricao)}</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="marcarLoteClasse(${c.id}, 'regular', true)">Marcar Todos Regulares</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="marcarLoteClasse(${c.id}, 'avancada', true)">Marcar Classe Avançada</button>
+              </div>
+            </div>
+
+            <!-- Registro de Investidura no Cartão Virtual -->
+            <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:8px; padding:14px 16px; display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end;">
+              <label class="check-label" style="display:flex; align-items:center; gap:7px; font-size:0.84rem; font-weight:700; cursor:pointer;">
+                <input type="checkbox" id="invRegCheck" ${c.investidura.investido_regular ? 'checked' : ''}>
+                Investido em ${escapeHtml(c.nome)}
+              </label>
+              <div class="form-field">
+                <label for="invRegDate" style="font-size:0.78rem;">Data Investidura Regular</label>
+                <input type="date" id="invRegDate" class="form-input" style="padding:6px 10px; font-size:0.82rem;" value="${escapeHtml(c.investidura.data_investidura_regular)}">
+              </div>
+
+              <label class="check-label" style="display:flex; align-items:center; gap:7px; font-size:0.84rem; font-weight:700; cursor:pointer;">
+                <input type="checkbox" id="invAvaCheck" ${c.investidura.investido_avancada ? 'checked' : ''}>
+                Investido em ${escapeHtml(c.nome_avancada)}
+              </label>
+              <div class="form-field">
+                <label for="invAvaDate" style="font-size:0.78rem;">Data Classe Avançada</label>
+                <input type="date" id="invAvaDate" class="form-input" style="padding:6px 10px; font-size:0.82rem;" value="${escapeHtml(c.investidura.data_investidura_avancada)}">
+              </div>
+
+              <div class="form-field" style="flex:1; min-width:190px;">
+                <label for="invAvaliador" style="font-size:0.78rem;">Regional / Diretor / Instrutor Avaliador</label>
+                <input type="text" id="invAvaliador" class="form-input" style="padding:6px 10px; font-size:0.82rem;" placeholder="Nome do responsável" value="${escapeHtml(c.investidura.instrutor_avaliador)}">
+              </div>
+
+              <button type="button" class="btn btn-primary btn-sm" style="padding:8px 14px;" onclick="salvarInvestiduraClasse(${c.id})">
+                Salvar Investidura no Cartão
+              </button>
+            </div>
+          </section>
+        `;
+
+        c.secoes.forEach(sec => {
+          const concluidosSec = sec.itens.filter(i => i.concluido).length;
+          html += `
+            <div class="req-section-block">
+              <div class="req-section-head">
+                <span class="req-section-title">${escapeHtml(sec.categoria)}</span>
+                <div class="req-section-actions" style="display:flex; gap:10px; align-items:center;">
+                  <span class="badge ${concluidosSec === sec.itens.length ? 'badge-sgc-sim' : 'badge-area'}">
+                    ${concluidosSec} de ${sec.itens.length} cumpridos
+                  </span>
+                  <button type="button" class="btn-row" data-cat="${escapeHtml(sec.categoria)}" onclick="marcarSecaoClasse(${c.id}, this.dataset.cat, true)">Concluir seção</button>
+                </div>
+              </div>
+          `;
+
+          sec.itens.forEach(req => {
+            html += `
+              <div class="req-row ${req.concluido ? 'done' : ''}">
+                <label class="req-check-label" aria-label="Marcar requisito ${escapeHtml(req.codigo_req)}">
+                  <input
+                    type="checkbox"
+                    ${req.concluido ? 'checked' : ''}
+                    onchange="alternarRequisito(${req.id}, this.checked)"
+                    aria-label="Requisito ${escapeHtml(req.codigo_req)}"
+                  >
+                </label>
+                <div class="req-body">
+                  <div class="req-text">
+                    <strong>${escapeHtml(req.codigo_req)}.</strong> ${escapeHtml(req.descricao)}
+                  </div>
+                  <div class="req-meta-bar">
+                    <span>Status: <strong>${req.concluido ? `Cumprido em ${escapeHtml(req.data_conclusao || '-')}` : 'Pendente'}</strong></span>
+                    <input
+                      type="text"
+                      class="req-sign-input"
+                      placeholder="Assinatura / Conselheiro / Nota..."
+                      value="${escapeHtml(req.assinatura || '')}"
+                      onblur="salvarAssinaturaRequisito(${req.id}, ${req.concluido ? 'true' : 'false'}, this)"
+                    >
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+
+          html += `</div>`;
+        });
+
+        container.innerHTML = html;
+      } catch (err) {
+        if (epoch === sessionEpoch && reqSeq === classeDetalheReqSeq && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser && currentModule === 'classes' && codigo === selectedClasseCodigo) {
+          showToast(err.message || 'Erro ao carregar os detalhes da classe.', true);
+        }
+      }
+    }
+
+    async function alternarRequisito(reqId, concluido) {
+      const epoch = sessionEpoch;
+      try {
+        const { json } = await apiFetch(`/api/classes/requisitos/${reqId}`, {
+          method: 'POST',
+          body: JSON.stringify({ concluido })
+        });
+        if (epoch !== sessionEpoch || !currentUser) return;
+        if (json.sucesso) {
+          await carregarClassesResumo();
+          if (epoch !== sessionEpoch || !currentUser) return;
+          await carregarDetalheClasse(selectedClasseCodigo);
+        } else {
+          showToast(json.erro || 'Não foi possível atualizar o requisito.', true);
+          await carregarDetalheClasse(selectedClasseCodigo);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao atualizar o requisito.', true);
+          await carregarDetalheClasse(selectedClasseCodigo);
+        }
+      }
+    }
+
+    async function salvarAssinaturaRequisito(reqId, concluidoAtual, inputOrValue) {
+      const isEl = inputOrValue && typeof inputOrValue === 'object' && 'value' in inputOrValue;
+      const assinatura = isEl ? inputOrValue.value : String(inputOrValue ?? '');
+      if (isEl && assinatura === inputOrValue.defaultValue) return;
+      const epoch = sessionEpoch;
+      try {
+        const { json } = await apiFetch(`/api/classes/requisitos/${reqId}`, {
+          method: 'POST',
+          body: JSON.stringify({ concluido: concluidoAtual, assinatura })
+        });
+        if (epoch !== sessionEpoch || !currentUser) return;
+        if (json.sucesso) {
+          if (isEl) inputOrValue.defaultValue = assinatura;
+          showToast('Assinatura do requisito salva.');
+        } else {
+          showToast(json.erro || 'Não foi possível salvar a assinatura.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao salvar a assinatura.', true);
+        }
+      }
+    }
+
+    async function marcarSecaoClasse(classeId, categoria, concluido) {
+      const epoch = sessionEpoch;
+      try {
+        const { json } = await apiFetch(`/api/classes/${classeId}/lote`, {
+          method: 'POST',
+          body: JSON.stringify({ marcar_requisitos: true, categoria, concluido })
+        });
+        if (epoch !== sessionEpoch || !currentUser) return;
+        if (json.sucesso) {
+          showToast(`Seção '${categoria}' atualizada.`);
+          await carregarClassesResumo();
+          if (epoch !== sessionEpoch || !currentUser) return;
+          await carregarDetalheClasse(selectedClasseCodigo);
+        } else {
+          showToast(json.erro || 'Não foi possível atualizar a seção.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao atualizar a seção.', true);
+        }
+      }
+    }
+
+    async function marcarLoteClasse(classeId, tipo_classe, concluido) {
+      const epoch = sessionEpoch;
+      const body = { marcar_requisitos: true, tipo_classe, concluido };
+      if (tipo_classe === 'regular' && concluido) body.investido_regular = true;
+      if (tipo_classe === 'avancada' && concluido) body.investido_avancada = true;
+
+      try {
+        const { json } = await apiFetch(`/api/classes/${classeId}/lote`, {
+          method: 'POST',
+          body: JSON.stringify(body)
+        });
+        if (epoch !== sessionEpoch || !currentUser) return;
+        if (json.sucesso) {
+          showToast(json.mensagem);
+          await Promise.all([carregarEstatisticas(), carregarClassesResumo(), carregarDetalheClasse(selectedClasseCodigo)]);
+        } else {
+          showToast(json.erro || 'Não foi possível concluir a classe.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao concluir a classe.', true);
+        }
+      }
+    }
+
+    async function salvarInvestiduraClasse(classeId) {
+      const epoch = sessionEpoch;
+      const body = {
+        investido_regular: document.getElementById('invRegCheck').checked,
+        data_investidura_regular: document.getElementById('invRegDate').value,
+        investido_avancada: document.getElementById('invAvaCheck').checked,
+        data_investidura_avancada: document.getElementById('invAvaDate').value,
+        instrutor_avaliador: document.getElementById('invAvaliador').value.trim()
+      };
+      try {
+        const { json } = await apiFetch(`/api/classes/${classeId}/lote`, {
+          method: 'POST',
+          body: JSON.stringify(body)
+        });
+        if (epoch !== sessionEpoch || !currentUser) return;
+        if (json.sucesso) {
+          showToast('Registro de investidura salvo no Cartão Virtual.');
+          await Promise.all([carregarEstatisticas(), carregarClassesResumo(), carregarDetalheClasse(selectedClasseCodigo)]);
+        } else {
+          showToast(json.erro || 'Não foi possível salvar a investidura.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao salvar a investidura.', true);
+        }
+      }
+    }
+
+    // =========================================================================
+    // MÓDULO 4: CARTÃO VIRTUAL DO DESBRAVADOR
+    // =========================================================================
+
+    async function carregarCartaoVirtual() {
+      const epoch = sessionEpoch;
+      const reqSeq = ++cartaoVirtualReqSeq;
+      try {
+        const { json } = await apiFetch('/api/cartao-virtual');
+        if (epoch !== sessionEpoch || reqSeq !== cartaoVirtualReqSeq || !currentUser || currentModule !== 'cartao') return;
+        if (!json.sucesso) {
+          showToast(json.erro || 'Não foi possível carregar o Cartão Virtual.', true);
+          return;
+        }
+        const d = json.dados;
+        const p = d.perfil;
+        const st = d.estatisticas;
+        const dataEmissao = new Date(d.emitido_em).toLocaleDateString('pt-BR');
+        const vcBarColors = { '#059669': '#047857', '#d97706': '#b45309' };
+
+        let classesHtml = '';
+        d.classes.forEach(c => {
+          const barColor = vcBarColors[(c.cor || '').toLowerCase()] || c.cor;
+          classesHtml += `
+            <div class="vc-class-box">
+              <div class="vc-class-bar" style="background:${escapeHtml(barColor)};">
+                <span>${escapeHtml(c.nome)}</span>
+                <span>${c.regular.investido ? 'INVESTIDO' : `${c.regular.percentual}%`}</span>
+              </div>
+              <div class="vc-class-content">
+                <div><strong>Regular:</strong> ${c.regular.concluidos}/${c.regular.total} reqs ${c.regular.data_investidura ? `(${escapeHtml(c.regular.data_investidura)})` : ''}</div>
+                <div><strong>${escapeHtml(c.nome_avancada)}:</strong> ${c.avancada.concluidos}/${c.avancada.total} reqs${c.avancada.investido ? ` - Investido${c.avancada.data_investidura ? ` (${escapeHtml(c.avancada.data_investidura)})` : ''}` : ''}</div>
+                ${c.instrutor_avaliador ? `<div style="color:var(--slate-600);">Aval.: ${escapeHtml(c.instrutor_avaliador)}</div>` : ''}
+              </div>
+            </div>
+          `;
+        });
+
+        let mestradosHtml = d.mestrados_conquistados.length > 0
+          ? d.mestrados_conquistados.map(m => `<span class="badge badge-sgc-sim" style="padding:5px 10px; font-size:0.8rem;">${escapeHtml(m.codigo)} - ${escapeHtml(m.nome)}</span>`).join(' ')
+          : '<span style="font-size:0.85rem; color:var(--slate-600);">Nenhum mestrado concluído até o momento.</span>';
+
+        let espHtml = d.especialidades_faixa.length > 0
+          ? `<div class="vc-esp-columns">` + d.especialidades_faixa.map((e, i) => `
+              <div class="vc-esp-item">
+                <span><strong>${i + 1}.</strong> ${escapeHtml(e.nome)}</span>
+                <span style="color:var(--slate-600); font-size:0.75rem;">${escapeHtml(e.codigo_dsa || e.area_nome)} ${e.no_sgc ? '[SGC]' : ''}</span>
+              </div>
+            `).join('') + `</div>`
+          : '<p style="font-size:0.85rem; color:var(--slate-600);">Nenhuma especialidade registrada na faixa.</p>';
+
+        document.getElementById('cartaoVirtualRender').innerHTML = `
+          <article class="virtual-card-sheet">
+            <div class="vc-banner">
+              <div class="vc-identity">
+                <h2>${escapeHtml(p.nome_completo)}</h2>
+                <p>${escapeHtml(p.clube)} &bull; ${escapeHtml(p.unidade || 'Unidade Geral')} &bull; ${escapeHtml(p.cargo || 'Desbravador')}</p>
+              </div>
+              <div class="vc-stamp">
+                <div>CARTÃO VIRTUAL INDIVIDUAL</div>
+                <div style="font-weight:400; margin-top:2px;">Emitido em ${escapeHtml(dataEmissao)}</div>
+              </div>
+            </div>
+
+            <div class="vc-body">
+              <div class="vc-info-grid">
+                <div>
+                  <div class="vc-field-label">Usuário / Registro</div>
+                  <div class="vc-field-value">@${escapeHtml(p.username)} ${p.codigo_sgc ? `(${escapeHtml(p.codigo_sgc)})` : ''}</div>
+                </div>
+                <div>
+                  <div class="vc-field-label">Especialidades na Faixa</div>
+                  <div class="vc-field-value">${st.total_faixa} Concluídas (${st.homologadas_sgc} SGC)</div>
+                </div>
+                <div>
+                  <div class="vc-field-label">Mestrados Conquistados</div>
+                  <div class="vc-field-value">${st.mestrados_conquistados} Mestrado(s)</div>
+                </div>
+                <div>
+                  <div class="vc-field-label">Classes &amp; Requisitos</div>
+                  <div class="vc-field-value">${st.classes_investidas} Investida(s) / ${d.total_requisitos_assinados} Reqs</div>
+                </div>
+              </div>
+
+              <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:10px; text-transform:uppercase; letter-spacing:0.04em; color:var(--slate-800);">
+                1. Quadro de Classes Regulares, Avançadas e Liderança
+              </h3>
+              <div class="vc-strips-grid">${classesHtml}</div>
+
+              <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:10px; text-transform:uppercase; letter-spacing:0.04em; color:var(--slate-800);">
+                2. Mestrados de Especialidades Conquistados
+              </h3>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px;">${mestradosHtml}</div>
+
+              <h3 style="font-size:0.95rem; font-weight:800; margin-bottom:10px; text-transform:uppercase; letter-spacing:0.04em; color:var(--slate-800);">
+                3. Prontuário de Especialidades na Faixa (${d.especialidades_faixa.length})
+              </h3>
+              ${espHtml}
+            </div>
+          </article>
+        `;
+      } catch (err) {
+        if (epoch === sessionEpoch && reqSeq === cartaoVirtualReqSeq && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser && currentModule === 'cartao') {
+          showToast(err.message || 'Erro ao carregar o Cartão Virtual.', true);
+        }
+      }
+    }
+
+    // =========================================================================
+    // MODAL DE CADASTRO / EDIÇÃO INDIVIDUAL DE ESPECIALIDADE
+    // =========================================================================
+
+    function abrirModalCadastro() {
+      editarEspReqSeq++;
+      salvarEspReqSeq++;
+      document.getElementById('modalTitle').innerText = 'Cadastrar Especialidade no Repertório';
+      document.getElementById('btnSalvarModal').innerText = 'Salvar no Meu Perfil';
+      document.getElementById('formEspecialidade').reset();
+      document.getElementById('espId').value = '';
+      sincronizarEstadoSgcModal();
+      document.getElementById('modalEspecialidade').style.display = 'flex';
+      document.getElementById('espNome').focus();
+    }
+
+    async function editarEspecialidade(id) {
+      const epoch = sessionEpoch;
+      const reqSeq = ++editarEspReqSeq;
+      salvarEspReqSeq++;
+      try {
+        const { json } = await apiFetch(`/api/especialidades/${id}`);
+        if (epoch !== sessionEpoch || reqSeq !== editarEspReqSeq || !currentUser) return;
+        if (!json.sucesso) {
+          showToast(json.erro || 'Não foi possível carregar a especialidade.', true);
+          return;
+        }
+        const item = json.dados;
+        document.getElementById('modalTitle').innerText = 'Editar Especialidade';
+        document.getElementById('btnSalvarModal').innerText = 'Atualizar Registro';
+        document.getElementById('espId').value = item.id;
+        document.getElementById('espNome').value = item.nome;
+        document.getElementById('espAreaId').value = item.area_id;
+        document.getElementById('espCodigo').value = item.codigo_dsa || '';
+        document.getElementById('espDificuldade').value = item.dificuldade;
+        document.getElementById('espTipo').value = item.tipo;
+        document.getElementById('espSGC').checked = Boolean(item.no_sgc);
+        sincronizarEstadoSgcModal();
+        document.getElementById('espInstrutor').value = item.instrutor || '';
+        document.getElementById('espDataConclusao').value = item.data_conclusao || '';
+        document.getElementById('espObs').value = item.observacoes || '';
+        document.getElementById('modalEspecialidade').style.display = 'flex';
+      } catch (err) {
+        if (epoch === sessionEpoch && reqSeq === editarEspReqSeq && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao carregar a especialidade.', true);
+        }
+      }
+    }
+
+    function fecharModal(idModal, { invalidateInFlightSave = true } = {}) {
+      if (idModal === 'modalEspecialidade') {
+        editarEspReqSeq++;
+        if (invalidateInFlightSave) salvarEspReqSeq++;
+      } else if (idModal === 'modalPerfil') {
+        if (invalidateInFlightSave) {
+          salvarPerfilReqSeq++;
+          alterarSenhaReqSeq++;
+        }
+      }
+      document.getElementById(idModal).style.display = 'none';
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        fecharModal('modalEspecialidade');
+        fecharModal('modalPerfil');
+      }
+    });
+
+    ['modalEspecialidade', 'modalPerfil'].forEach(mId => {
+      document.getElementById(mId).addEventListener('click', (e) => {
+        if (e.target.id === mId) fecharModal(mId);
+      });
+    });
+
+    async function salvarEspecialidade(e) {
+      e.preventDefault();
+      const epoch = sessionEpoch;
+      const reqSeq = ++salvarEspReqSeq;
+      const id = document.getElementById('espId').value;
+      const tipo = document.getElementById('espTipo').value;
+      const dados = {
+        nome: document.getElementById('espNome').value.trim(),
+        area_id: parseInt(document.getElementById('espAreaId').value, 10),
+        codigo_dsa: document.getElementById('espCodigo').value.trim(),
+        dificuldade: document.getElementById('espDificuldade').value,
+        tipo,
+        no_sgc: tipo === 'meta' ? false : document.getElementById('espSGC').checked,
+        instrutor: document.getElementById('espInstrutor').value.trim(),
+        data_conclusao: document.getElementById('espDataConclusao').value,
+        observacoes: document.getElementById('espObs').value.trim()
+      };
+
+      const isEdit = Boolean(id);
+      const url = isEdit ? `/api/especialidades/${id}` : '/api/especialidades';
+      const method = isEdit ? 'PUT' : 'POST';
+
+      try {
+        const { json } = await apiFetch(url, { method, body: JSON.stringify(dados) });
+        if (epoch !== sessionEpoch || reqSeq !== salvarEspReqSeq || !currentUser) return;
+        if (json.sucesso) {
+          fecharModal('modalEspecialidade', { invalidateInFlightSave: false });
+          showToast(json.mensagem);
+          await Promise.all([carregarAreas(), carregarEstatisticas(), carregarMestrados(), carregarTabela()]);
+          if (epoch !== sessionEpoch || reqSeq !== salvarEspReqSeq || !currentUser) return;
+          if (currentModule === 'lote') await carregarCatalogoCompleto();
+        } else {
+          showToast(json.erro || 'Não foi possível salvar.', true);
+        }
+      } catch (err) {
+        if (epoch === sessionEpoch && reqSeq === salvarEspReqSeq && !err.isAuthExpired && !err.isAborted && err.name !== 'AbortError' && currentUser) {
+          showToast(err.message || 'Erro ao salvar especialidade.', true);
+        }
+      }
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO DA SESSÃO
+    // =========================================================================
+
+    async function iniciarSessaoAutenticada() {
+      const epoch = ++sessionEpoch;
+      resetSessionAbortController();
+      cancelAuthRequests();
+      sincronizarAbasPadraoUi();
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      atualizarHeaderUsuario();
+      await carregarAreas();
+      if (epoch !== sessionEpoch || !currentUser) return false;
+      await alternarModulo('especialidades');
+      return epoch === sessionEpoch && Boolean(currentUser);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (window.location.protocol === 'file:') {
+        document.getElementById('fileProtocolWarning').classList.remove('hidden');
+        return;
+      }
+
+      try { localStorage.removeItem('dvb_auth_token'); } catch (e) {}
+      sincronizarEstadoSgcModal();
+      sincronizarEstadoSgcLote();
+
+      const bootEpoch = sessionEpoch;
+      const { reqSeq: bootReqSeq, signal: bootSignal } = beginAuthRequest();
+      try {
+        const res = await fetch('/api/auth/sessao', { credentials: 'same-origin', signal: bootSignal });
+        const json = await res.json();
+        if (bootSignal.aborted || bootEpoch !== sessionEpoch || bootReqSeq !== authReqSeq || currentUser) return;
+        if (json.sucesso && json.autenticado && json.usuario) {
+          currentUser = json.usuario;
+          await iniciarSessaoAutenticada();
+        } else {
+          exibirTelaLogin();
+        }
+      } catch (err) {
+        if ((err && (err.name === 'AbortError' || err.isAborted)) || bootSignal.aborted || bootEpoch !== sessionEpoch || bootReqSeq !== authReqSeq || currentUser) return;
+        exibirTelaLogin();
+      }
+    });
+  </script>
+</body>
+</html>

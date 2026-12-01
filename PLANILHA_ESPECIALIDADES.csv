@@ -1,0 +1,101 @@
+﻿TABELA 1: ESPECIALIDADES CONCLUIDAS NA FAIXA (TOTAL: 80 - ORDEM ALFABETICA)
+Nº;Especialidade;Categoria / Destino Oficial DSA;Nivel de Dificuldade;Na Faixa?;No Sistema SGC?;Status / Diagnostico
+01;Acampamento 1;Atividades Recreativas;Fácil;Sim;Sim;Regularizada no SGC
+02;Acampamento 2;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+03;Acampamento 3;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+04;Acampamento 4;Atividades Recreativas;Difícil;Sim;Sim;Regularizada no SGC
+05;Acampamento em baixas temperaturas;Atividades Recreativas;Difícil;Sim;Sim;Regularizada no SGC
+06;Acampamento seguro;Atividades Recreativas;Fácil;Sim;Sim;Regularizada no SGC
+07;Acampamento seguro avançado;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+08;Anfíbios;Estudo da Natureza;Médio;Sim;Não;ALERTA: Na Faixa, sem SGC
+09;Arqueologia bíblica;Atividades Missionárias;Médio;Sim;Sim;Regularizada no SGC
+10;Arte de acampar;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+11;Arte de contar histórias cristãs;Atividades Missionárias;Fácil;Sim;Não;ALERTA: Na Faixa, sem SGC
+12;Astronomia;Estudo da Natureza;Médio;Sim;Sim;Regularizada no SGC
+13;Atletismo;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+14;Basquete;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+15;Batismo;Ensinos Bíblicos;Fácil;Sim;Não;ALERTA: Na Faixa, sem SGC
+16;Cactos;Estudo da Natureza;Fácil;Sim;Sim;Regularizada no SGC
+17;Cactos avançado;Estudo da Natureza;Médio;Sim;Sim;Regularizada no SGC
+18;Cães;Estudo da Natureza;Fácil;Sim;Sim;Regularizada no SGC
+19;Camelos;Estudo da Natureza;Fácil;Sim;Sim;Regularizada no SGC
+20;Campori seguro;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+21;Ceia do senhor;Ensinos Bíblicos;Fácil;Sim;Não;ALERTA: Na Faixa, sem SGC
+22;Cidadania Cristã;Atividades Missionárias;Fácil;Sim;Sim;Regularizada no SGC
+23;Colecionador;Artes e Habilidades Manuais;Médio;Sim;Não;ALERTA: Na Faixa, sem SGC
+24;Computação 1;Atividades Profissionais;Fácil;Sim;Sim;Regularizada no SGC
+25;Computação 2;Atividades Profissionais;Médio;Sim;Sim;Regularizada no SGC
+26;Computação 3;Atividades Profissionais;Médio;Sim;Sim;Regularizada no SGC
+27;Computação 4;Atividades Profissionais;Difícil;Sim;Sim;Regularizada no SGC
+28;Computação 5;Atividades Profissionais;Difícil;Sim;Sim;Regularizada no SGC
+29;Conduta cristã;Atividades Missionárias;Fácil;Sim;Sim;Regularizada no SGC
+30;Criação de mundo;Ensinos Bíblicos;Fácil;Sim;Sim;Regularizada no SGC
+31;Crítico de mídia;Artes e Habilidades Manuais;Médio;Sim;Não;ALERTA: Na Faixa, sem SGC
+32;Desenvolvimento de software;Atividades Profissionais;Difícil;Sim;Não;ALERTA: Na Faixa, sem SGC
+33;Deus Espírito Santo;Ensinos Bíblicos;Fácil;Sim;Sim;Regularizada no SGC
+34;Deus Filho;Ensinos Bíblicos;Fácil;Sim;Sim;Regularizada no SGC
+35;Deus Pai;Ensinos Bíblicos;Fácil;Sim;Sim;Regularizada no SGC
+36;Dinossauros;Estudo da Natureza;Médio;Sim;Sim;Regularizada no SGC
+37;Ecologia;Estudo da Natureza;Médio;Sim;Sim;Regularizada no SGC
+38;Energias renováveis;Ciência e Saúde;Médio;Sim;Sim;Regularizada no SGC
+39;Escalada em árvores;Atividades Recreativas;Difícil;Sim;Sim;Regularizada no SGC
+40;Escrituras sagradas;Ensinos Bíblicos;Fácil;Sim;Sim;Regularizada no SGC
+41;Esportes adaptados;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+42;Evolução em ordem unida;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+43;Fanfarra;Artes e Habilidades Manuais;Médio;Sim;Sim;Regularizada no SGC
+44;Felinos;Estudo da Natureza;Fácil;Sim;Sim;Regularizada no SGC
+45;Fogueira e cozinha ao ar livre;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+46;Futebol;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+47;Futsal;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+48;Handebol;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+49;Higiene oral;Ciência e Saúde;Fácil;Sim;Sim;Regularizada no SGC
+50;Higiene oral avançado;Ciência e Saúde;Médio;Sim;Sim;Regularizada no SGC
+51;Internet;Atividades Profissionais;Fácil;Sim;Sim;Regularizada no SGC
+52;Lei de Deus;Ensinos Bíblicos;Fácil;Sim;Sim;Regularizada no SGC
+53;Lettering;Artes e Habilidades Manuais;Médio;Sim;Não;ALERTA: Na Faixa, sem SGC
+54;Mamíferos;Estudo da Natureza;Médio;Sim;Sim;Regularizada no SGC
+55;Marcação bíblica;Ensinos Bíblicos;Fácil;Sim;Sim;Regularizada no SGC
+56;Música;Artes e Habilidades Manuais;Médio;Sim;Sim;Regularizada no SGC
+57;Natação 1;Atividades Recreativas;Fácil;Sim;Sim;Regularizada no SGC
+58;Natação 2;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+59;Nós e amarras;Artes e Habilidades Manuais;Médio;Sim;Sim;Regularizada no SGC
+60;Nova Terra;Ensinos Bíblicos;Fácil;Sim;Sim;Regularizada no SGC
+61;Ordem unida;Atividades Recreativas;Fácil;Sim;Sim;Regularizada no SGC
+62;Ordem unida Avançado;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+63;Ordem unida instrutor;Atividades Recreativas;Difícil;Sim;Sim;Regularizada no SGC
+64;Primeiros socorros avançado;Ciência e Saúde;Difícil;Sim;Sim;Regularizada no SGC
+65;Primeiros socorros básico;Ciência e Saúde;Médio;Sim;Sim;Regularizada no SGC
+66;Primeiros socorros intermediário;Ciência e Saúde;Médio;Sim;Sim;Regularizada no SGC
+67;Répteis;Estudo da Natureza;Fácil;Sim;Sim;Regularizada no SGC
+68;Resgate básico;Ciência e Saúde;Difícil;Sim;Sim;Regularizada no SGC
+69;Sábado;Ensinos Bíblicos;Fácil;Sim;Sim;Regularizada no SGC
+70;Segunda Vinda de Cristo;Ensinos Bíblicos;Fácil;Sim;Sim;Regularizada no SGC
+71;Sementes;Estudo da Natureza;Médio;Sim;Sim;Regularizada no SGC
+72;Tênis de mesa;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+73;Torno mecânico;Atividades Profissionais;Difícil;Sim;Sim;Regularizada no SGC
+74;Trânsito seguro;Atividades Profissionais;Fácil;Sim;Sim;Regularizada no SGC
+75;Trindade;Ensinos Bíblicos;Fácil;Sim;Sim;Regularizada no SGC
+76;Tubarões;Estudo da Natureza;Fácil;Sim;Sim;Regularizada no SGC
+77;Vida silvestre;Atividades Recreativas;Difícil;Sim;Sim;Regularizada no SGC
+78;Violão;Artes e Habilidades Manuais;Médio;Sim;Não;ALERTA: Na Faixa, sem SGC
+79;Vôlei;Atividades Recreativas;Médio;Sim;Sim;Regularizada no SGC
+80;Web design;Atividades Profissionais;Médio;Sim;Não;ALERTA: Na Faixa, sem SGC
+
+TABELA 2: METAS ATIVAS (QUERO FAZER - TOTAL: 5 METAS SEPARADAS)
+Meta;Especialidade;Codigo DSA;Categoria / Destino Oficial DSA;Nivel de Dificuldade;Caderno Pronto?;Observacao
+Meta 01;Habilidades em Matemática I;CS-031;Ciência e Saúde;Médio;Sim (02_CONSULTAS_MANUSCRITAS);Roteiro passo a passo pronto
+Meta 02;Habilidades em Matemática II;CS-032;Ciência e Saúde;Médio;Sim (02_CONSULTAS_MANUSCRITAS);Roteiro passo a passo pronto
+Meta 03;Habilidades em Matemática III;CS-033;Ciência e Saúde;Médio;Sim (02_CONSULTAS_MANUSCRITAS);Roteiro passo a passo pronto
+Meta 04;Habilidades em Matemática IV;CS-034;Ciência e Saúde;Médio;Sim (02_CONSULTAS_MANUSCRITAS);Roteiro passo a passo pronto
+Meta 05;Zoonoses;CS-043;Ciência e Saúde;Médio;Sim (02_CONSULTAS_MANUSCRITAS);Completa 7/7 de Saude e fecha o Mestrado em Saude!
+
+TABELA 3: RESUMO DE DISTRIBUICAO POR CATEGORIA OFICIAL (80 NA FAIXA)
+Categoria / Destino Oficial DSA;Quantidade;Percentual
+Atividades Recreativas;26;32,5%
+Estudo da Natureza;13;16,25%
+Ensinos Bíblicos (Doutrinárias);13;16,25%
+Atividades Profissionais;10;12,5%
+Artes e Habilidades Manuais;7;8,75%
+Ciência e Saúde;7;8,75%
+Atividades Missionárias (Práticas);4;5,0%
+TOTAL NA FAIXA;80;100,0%
