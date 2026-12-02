@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planilha de Especialidades - Clube de Desbravadores</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    .svg-icon {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .svg-icon-lg { width: 20px; height: 20px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .sheet-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      padding: 32px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      border: 1px solid #cbd5e1;
+    }
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #0284c7;
+      padding-bottom: 16px;
+    }
+    .title-box h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: #0369a1;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-wrap: break-word;
+    }
+    .title-box p {
+      margin: 4px 0 0 0;
+      color: #475569;
+      font-size: 0.85rem;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-csv {
+      background: #047857;
+      color: white;
+      border: none;
+    }
+    .btn-print {
+      background: #0f172a;
+      color: white;
+      border: none;
+    }
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px 16px;
+      border-radius: 6px;
+      min-width: 0;
+    }
+    .mini-card .val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #0369a1;
+    }
+    .mini-card .lbl {
+      font-size: 0.78rem;
+      color: #475569;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 28px 0 12px 0;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .table-responsive {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-bottom: 24px;
+    }
+    .table-responsive table { margin-bottom: 0; }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .tag-sim { background: #dcfce7; color: #15803d; }
+    .tag-nao { background: #fee2e2; color: #b91c1c; font-weight: 700; }
+    .tag-area { background: #e0f2fe; color: #0369a1; }
+    .tag-ensinos { background: #ede9fe; color: #6d28d9; font-weight: 700; }
+    .tag-missionarias { background: #e0e7ff; color: #3730a3; font-weight: 700; }
+    .doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+    .doc-link:hover { text-decoration: underline; }
+    @media print {
+      body { background: white; padding: 0; }
+      .sheet-wrapper { box-shadow: none; border: none; padding: 0; }
+      .actions { display: none; }
+      .table-responsive { overflow: visible; }
+    }
+    @media (max-width: 768px) {
+      body { padding: 12px; }
+      .sheet-wrapper { padding: 16px; }
+      .sheet-header { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .title-box h1 { font-size: 1.2rem; }
+      .actions { width: 100%; flex-direction: column; }
+      .actions .btn { width: 100%; min-height: 44px; min-width: 44px; justify-content: center; }
+      .summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .summary-cards .mini-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .section-title { font-size: 1rem; }
+      .doc-link {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 8px 12px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sheet-wrapper">
+    <div class="sheet-header">
+      <div class="title-box">
+        <h1><svg class="svg-icon svg-icon-lg" aria-hidden="true" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Planilha de Especialidades &bull; Desbravador Milton</h1>
+        <p>Ordem Alfabética Rigorosa (A-Z) &bull; Classificação Oficial DSA &bull; Revisão Tríplice Concluída</p>
+      </div>
+      <div class="actions">
+        <a id="btnCsvDownload" href="PLANILHA_ESPECIALIDADES.csv" download="PLANILHA_ESPECIALIDADES.csv" class="btn btn-csv"><svg class="svg-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Baixar Arquivo CSV</a>
+        <button onclick="window.print()" class="btn btn-print"><svg class="svg-icon" aria-hidden="true" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir / PDF</button>
+      </div>
+    </div>
+
+    <div class="summary-cards">
+      <div class="mini-card">
+        <div class="val" style="color: #047857;">80</div>
+        <div class="lbl">Especialidades na Faixa</div>
+      </div>
+      <div class="mini-card">
+        <div class="val" style="color: #0369a1;">70</div>
+        <div class="lbl">Homologadas no SGC</div>
+      </div>
+      <div class="mini-card">
+        <div class="val" style="color: #b91c1c;">10</div>
+        <div class="lbl">Pendentes no SGC</div>
+      </div>
+      <div class="mini-card">
+        <div class="val" style="color: #6d28d9;">5</div>
+        <div class="lbl">Metas Ativas (Separadas)</div>
+      </div>
+      <div class="mini-card">
+        <div class="val" style="color: #b45309;">6</div>
+        <div class="lbl">Mestrados Conquistados</div>
+      </div>
+    </div>
+
+    <!-- Tabela 1: 80 Especialidades na Faixa -->
+    <div class="section-title"><svg class="svg-icon svg-icon-lg" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>Tabela 1: Especialidades na Faixa (Total: 80 em Ordem Alfabética A-Z)</div>
+    <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 35px;">#</th>
+          <th>Especialidade</th>
+          <th>Destino Oficial (Área DSA)</th>
+          <th style="width: 60px;">Nível</th>
+          <th style="width: 60px; text-align: center;">Na Faixa?</th>
+          <th style="width: 60px; text-align: center;">No SGC?</th>
+          <th>Diagnóstico / Observação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td><strong>Acampamento 1</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>02</td><td><strong>Acampamento 2</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>03</td><td><strong>Acampamento 3</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>04</td><td><strong>Acampamento 4</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Difícil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>05</td><td><strong>Acampamento em baixas temperaturas</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Difícil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>06</td><td><strong>Acampamento seguro</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>07</td><td><strong>Acampamento seguro avançado</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr style="background: #fff1f2;"><td>08</td><td><strong>Anfíbios</strong></td><td><span class="tag tag-area">Estudo da Natureza</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-nao">Não</span></td><td><span class="tag tag-nao">Pendente</span> Na Faixa, sem SGC (Pedir lançamento)</td></tr>
+        <tr><td>09</td><td><strong>Arqueologia bíblica</strong></td><td><span class="tag tag-missionarias">Atividades Missionárias</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>10</td><td><strong>Arte de acampar</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr style="background: #fff1f2;"><td>11</td><td><strong>Arte de contar histórias cristãs</strong></td><td><span class="tag tag-missionarias">Atividades Missionárias</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-nao">Não</span></td><td><span class="tag tag-nao">Pendente</span> Na Faixa, sem SGC (Pedir lançamento)</td></tr>
+        <tr><td>12</td><td><strong>Astronomia</strong></td><td><span class="tag tag-area">Estudo da Natureza</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>13</td><td><strong>Atletismo</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>14</td><td><strong>Basquete</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr style="background: #fff1f2;"><td>15</td><td><strong>Batismo</strong></td><td><span class="tag tag-ensinos">Ensinos Bíblicos</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-nao">Não</span></td><td><span class="tag tag-nao">Pendente</span> Na Faixa, sem SGC (Pedir lançamento)</td></tr>
+        <tr><td>16</td><td><strong>Cactos</strong></td><td><span class="tag tag-area">Estudo da Natureza</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>17</td><td><strong>Cactos avançado</strong></td><td><span class="tag tag-area">Estudo da Natureza</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>18</td><td><strong>Cães</strong></td><td><span class="tag tag-area">Estudo da Natureza</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>19</td><td><strong>Camelos</strong></td><td><span class="tag tag-area">Estudo da Natureza</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>20</td><td><strong>Campori seguro</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr style="background: #fff1f2;"><td>21</td><td><strong>Ceia do senhor</strong></td><td><span class="tag tag-ensinos">Ensinos Bíblicos</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-nao">Não</span></td><td><span class="tag tag-nao">Pendente</span> Na Faixa, sem SGC (Pedir lançamento)</td></tr>
+        <tr><td>22</td><td><strong>Cidadania Cristã</strong></td><td><span class="tag tag-missionarias">Atividades Missionárias</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr style="background: #fff1f2;"><td>23</td><td><strong>Colecionador</strong></td><td><span class="tag tag-area">Artes e Habil. Manuais</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-nao">Não</span></td><td><span class="tag tag-nao">Pendente</span> Na Faixa, sem SGC (Pedir lançamento)</td></tr>
+        <tr><td>24</td><td><strong>Computação 1</strong></td><td><span class="tag tag-area">Atividades Profissionais</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>25</td><td><strong>Computação 2</strong></td><td><span class="tag tag-area">Atividades Profissionais</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>26</td><td><strong>Computação 3</strong></td><td><span class="tag tag-area">Atividades Profissionais</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>27</td><td><strong>Computação 4</strong></td><td><span class="tag tag-area">Atividades Profissionais</span></td><td>Difícil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>28</td><td><strong>Computação 5</strong></td><td><span class="tag tag-area">Atividades Profissionais</span></td><td>Difícil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>29</td><td><strong>Conduta cristã</strong></td><td><span class="tag tag-missionarias">Atividades Missionárias</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>30</td><td><strong>Criação de mundo</strong></td><td><span class="tag tag-ensinos">Ensinos Bíblicos</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr style="background: #fff1f2;"><td>31</td><td><strong>Crítico de mídia</strong></td><td><span class="tag tag-area">Artes e Habil. Manuais</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-nao">Não</span></td><td><span class="tag tag-nao">Pendente</span> Na Faixa, sem SGC (Pedir lançamento)</td></tr>
+        <tr style="background: #fff1f2;"><td>32</td><td><strong>Desenvolvimento de software</strong></td><td><span class="tag tag-area">Atividades Profissionais</span></td><td>Difícil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-nao">Não</span></td><td><span class="tag tag-nao">Pendente</span> Na Faixa, sem SGC (Pedir lançamento)</td></tr>
+        <tr><td>33</td><td><strong>Deus Espírito Santo</strong></td><td><span class="tag tag-ensinos">Ensinos Bíblicos</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>34</td><td><strong>Deus Filho</strong></td><td><span class="tag tag-ensinos">Ensinos Bíblicos</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>35</td><td><strong>Deus Pai</strong></td><td><span class="tag tag-ensinos">Ensinos Bíblicos</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>36</td><td><strong>Dinossauros</strong></td><td><span class="tag tag-area">Estudo da Natureza</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>37</td><td><strong>Ecologia</strong></td><td><span class="tag tag-area">Estudo da Natureza</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>38</td><td><strong>Energias renováveis</strong></td><td><span class="tag tag-area">Ciência e Saúde</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>39</td><td><strong>Escalada em árvores</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Difícil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>40</td><td><strong>Escrituras sagradas</strong></td><td><span class="tag tag-ensinos">Ensinos Bíblicos</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>41</td><td><strong>Esportes adaptados</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>42</td><td><strong>Evolução em ordem unida</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>43</td><td><strong>Fanfarra</strong></td><td><span class="tag tag-area">Artes e Habil. Manuais</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>44</td><td><strong>Felinos</strong></td><td><span class="tag tag-area">Estudo da Natureza</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>45</td><td><strong>Fogueira e cozinha ao ar livre</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>46</td><td><strong>Futebol</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>47</td><td><strong>Futsal</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>48</td><td><strong>Handebol</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>49</td><td><strong>Higiene oral</strong></td><td><span class="tag tag-area">Ciência e Saúde</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>50</td><td><strong>Higiene oral avançado</strong></td><td><span class="tag tag-area">Ciência e Saúde</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>51</td><td><strong>Internet</strong></td><td><span class="tag tag-area">Atividades Profissionais</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>52</td><td><strong>Lei de Deus</strong></td><td><span class="tag tag-ensinos">Ensinos Bíblicos</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr style="background: #fff1f2;"><td>53</td><td><strong>Lettering</strong></td><td><span class="tag tag-area">Artes e Habil. Manuais</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-nao">Não</span></td><td><span class="tag tag-nao">Pendente</span> Na Faixa, sem SGC (Pedir lançamento)</td></tr>
+        <tr><td>54</td><td><strong>Mamíferos</strong></td><td><span class="tag tag-area">Estudo da Natureza</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>55</td><td><strong>Marcação bíblica</strong></td><td><span class="tag tag-ensinos">Ensinos Bíblicos</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>56</td><td><strong>Música</strong></td><td><span class="tag tag-area">Artes e Habil. Manuais</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>57</td><td><strong>Natação 1</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>58</td><td><strong>Natação 2</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>59</td><td><strong>Nós e amarras</strong></td><td><span class="tag tag-area">Artes e Habil. Manuais</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>60</td><td><strong>Nova Terra</strong></td><td><span class="tag tag-ensinos">Ensinos Bíblicos</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>61</td><td><strong>Ordem unida</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>62</td><td><strong>Ordem unida Avançado</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>63</td><td><strong>Ordem unida instrutor</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Difícil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>64</td><td><strong>Primeiros socorros avançado</strong></td><td><span class="tag tag-area">Ciência e Saúde</span></td><td>Difícil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>65</td><td><strong>Primeiros socorros básico</strong></td><td><span class="tag tag-area">Ciência e Saúde</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>66</td><td><strong>Primeiros socorros intermediário</strong></td><td><span class="tag tag-area">Ciência e Saúde</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>67</td><td><strong>Répteis</strong></td><td><span class="tag tag-area">Estudo da Natureza</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>68</td><td><strong>Resgate básico</strong></td><td><span class="tag tag-area">Ciência e Saúde</span></td><td>Difícil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>69</td><td><strong>Sábado</strong></td><td><span class="tag tag-ensinos">Ensinos Bíblicos</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>70</td><td><strong>Segunda Vinda de Cristo</strong></td><td><span class="tag tag-ensinos">Ensinos Bíblicos</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>71</td><td><strong>Sementes</strong></td><td><span class="tag tag-area">Estudo da Natureza</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>72</td><td><strong>Tênis de mesa</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>73</td><td><strong>Torno mecânico</strong></td><td><span class="tag tag-area">Atividades Profissionais</span></td><td>Difícil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>74</td><td><strong>Trânsito seguro</strong></td><td><span class="tag tag-area">Atividades Profissionais</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>75</td><td><strong>Trindade</strong></td><td><span class="tag tag-ensinos">Ensinos Bíblicos</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>76</td><td><strong>Tubarões</strong></td><td><span class="tag tag-area">Estudo da Natureza</span></td><td>Fácil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr><td>77</td><td><strong>Vida silvestre</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Difícil</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr style="background: #fff1f2;"><td>78</td><td><strong>Violão</strong></td><td><span class="tag tag-area">Artes e Habil. Manuais</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-nao">Não</span></td><td><span class="tag tag-nao">Pendente</span> Na Faixa, sem SGC (Pedir lançamento)</td></tr>
+        <tr><td>79</td><td><strong>Vôlei</strong></td><td><span class="tag tag-area">Atividades Recreativas</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td>Regularizada no SGC</td></tr>
+        <tr style="background: #fff1f2;"><td>80</td><td><strong>Web design</strong></td><td><span class="tag tag-area">Atividades Profissionais</span></td><td>Médio</td><td style="text-align:center;"><span class="tag tag-sim">Sim</span></td><td style="text-align:center;"><span class="tag tag-nao">Não</span></td><td><span class="tag tag-nao">Pendente</span> Na Faixa, sem SGC (Pedir lançamento)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- Tabela 2: 5 Metas Ativas Separadas -->
+    <div class="section-title"><svg class="svg-icon svg-icon-lg" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Tabela 2: Especialidades que Quero Fazer (Total: 5 Metas Separadas - Ordem Alfabética)</div>
+    <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 70px;">Meta</th>
+          <th>Especialidade</th>
+          <th style="width: 90px;">Código DSA</th>
+          <th>Área Oficial DSA</th>
+          <th style="width: 70px;">Nível</th>
+          <th>Arquivo Word (.docx)</th>
+          <th>Objetivo / Benefício Imediato</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Meta 1</strong></td>
+          <td><strong>Habilidades em Matemática I</strong></td>
+          <td>CS-031</td>
+          <td><span class="tag tag-area">Ciência e Saúde</span></td>
+          <td>Médio</td>
+          <td><a href="../02_CADERNOS_MANUSCRITOS/CS-031_HABILIDADES_EM_MATEMATICA_I.docx" download class="doc-link"><svg class="svg-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abrir Word (.docx)</a></td>
+          <td>Roteiro passo a passo com contas e tabuada</td>
+        </tr>
+        <tr>
+          <td><strong>Meta 2</strong></td>
+          <td><strong>Habilidades em Matemática II</strong></td>
+          <td>CS-032</td>
+          <td><span class="tag tag-area">Ciência e Saúde</span></td>
+          <td>Médio</td>
+          <td><a href="../02_CADERNOS_MANUSCRITOS/CS-032_HABILIDADES_EM_MATEMATICA_II.docx" download class="doc-link"><svg class="svg-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abrir Word (.docx)</a></td>
+          <td>Roteiro com conversões métricas e frações</td>
+        </tr>
+        <tr>
+          <td><strong>Meta 3</strong></td>
+          <td><strong>Habilidades em Matemática III</strong></td>
+          <td>CS-033</td>
+          <td><span class="tag tag-area">Ciência e Saúde</span></td>
+          <td>Médio</td>
+          <td><a href="../02_CADERNOS_MANUSCRITOS/CS-033_HABILIDADES_EM_MATEMATICA_III.docx" download class="doc-link"><svg class="svg-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abrir Word (.docx)</a></td>
+          <td>Roteiro com áreas, perímetros e equações</td>
+        </tr>
+        <tr>
+          <td><strong>Meta 4</strong></td>
+          <td><strong>Habilidades em Matemática IV</strong></td>
+          <td>CS-034</td>
+          <td><span class="tag tag-area">Ciência e Saúde</span></td>
+          <td>Médio</td>
+          <td><a href="../02_CADERNOS_MANUSCRITOS/CS-034_HABILIDADES_EM_MATEMATICA_IV.docx" download class="doc-link"><svg class="svg-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abrir Word (.docx)</a></td>
+          <td>Roteiro com trigonometria e cálculo prático</td>
+        </tr>
+        <tr style="background: #fdf4ff;">
+          <td><strong>Meta 5</strong></td>
+          <td><strong>Zoonoses</strong></td>
+          <td>CS-043</td>
+          <td><span class="tag tag-area">Ciência e Saúde</span></td>
+          <td>Médio</td>
+          <td><a href="../02_CADERNOS_MANUSCRITOS/CS-043_ZOONOSES.docx" download class="doc-link"><svg class="svg-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Abrir Word (.docx)</a></td>
+          <td><strong><svg class="svg-icon" style="color:#6d28d9;" aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Completa 7/7 e DESBLOQUEIA o Mestrado em Saúde!</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <script>
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      var csvBtn = document.getElementById('btnCsvDownload');
+      if (csvBtn) {
+        csvBtn.setAttribute('href', '/api/exportar/csv');
+        csvBtn.removeAttribute('download');
+      }
+    }
+  </script>
+</body>
+</html>
