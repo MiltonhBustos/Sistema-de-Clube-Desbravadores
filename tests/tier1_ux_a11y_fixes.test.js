@@ -107,4 +107,13 @@ describe('Tier 1 — Regressao UX, Acessibilidade, Datas BR e Privacidade /qrcod
     const parsed = JSON.parse(extTunel.body);
     assert.equal(parsed.dados.url_local, null, 'GET /api/tunel externo nao deve vazar url_local');
   });
+
+  it('UX-07: /qrcode usa api.whatsapp.com/send?text=, bloqueia clique antes do link ficar pronto e normaliza URL raiz', async () => {
+    const qr = await rawHttpGet(srv.port, '/qrcode');
+    assert.equal(qr.status, 200);
+    assert.ok(!qr.body.includes('href="#" target="_blank" rel="noopener" class="btn btn-wpp"'), 'Botao WhatsApp nao deve usar href="#"');
+    assert.ok(qr.body.includes('https://api.whatsapp.com/send?text='), 'Deve usar URL oficial api.whatsapp.com/send?text=');
+    assert.ok(qr.body.includes('function normalizarUrlSistema('), 'Deve normalizar a URL raiz do sistema');
+    assert.ok(qr.body.includes('function abrirWhatsApp('), 'Deve validar se a URL ja esta pronta antes de abrir o WhatsApp');
+  });
 });

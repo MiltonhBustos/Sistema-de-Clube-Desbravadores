@@ -1024,7 +1024,7 @@ function renderQrPage(localUrl, { showLocalAlt = true } = {}) {
       font-size: 0.875rem; width: 100%; box-sizing: border-box;
       text-decoration: none; border: none; cursor: pointer; transition: background 0.15s;
     }
-    .btn:disabled { opacity: 0.65; cursor: wait; }
+    .btn:disabled, .btn-disabled { opacity: 0.6; cursor: wait; }
     .btn-copy { background: #2563eb; color: #ffffff; }
     .btn-copy:hover { background: #1d4ed8; }
     .btn-wpp { background: #047857; color: #ffffff; }
@@ -1069,8 +1069,8 @@ function renderQrPage(localUrl, { showLocalAlt = true } = {}) {
     <button type="button" class="btn btn-retry" id="btnRetry" onclick="reconectarTunel()">Reconectar Túnel</button>
 
     <div class="btn-row">
-      <button type="button" class="btn btn-copy" id="btnCopy" onclick="copiarLink()">Copiar Link</button>
-      <a href="#" target="_blank" rel="noopener" class="btn btn-wpp" id="btnWpp">Enviar pelo WhatsApp</a>
+      <button type="button" class="btn btn-copy" id="btnCopy" onclick="copiarLink()" disabled>Aguardando link...</button>
+      <a href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" class="btn btn-wpp btn-disabled" id="btnWpp" aria-disabled="true" onclick="return abrirWhatsApp(event)">Aguardando link...</a>
     </div>
 
     <div class="info-box">
@@ -1096,8 +1096,43 @@ ${localAltSection}
     let pollErrors = 0;
     let pollTimer = null;
 
+    function normalizarUrlSistema(rawUrl) {
+      if (!rawUrl) return '';
+      try {
+        const parsed = new URL(rawUrl, window.location.origin);
+        return parsed.origin + '/';
+      } catch (e) {
+        return String(rawUrl).trim();
+      }
+    }
+
+    function montarUrlWhatsApp(urlSistema) {
+      const msgWpp = 'Acesse a Plataforma do Clube de Desbravadores para cadastrar suas especialidades e preencher seu Cartão Virtual:\n' + urlSistema;
+      return 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msgWpp);
+    }
+
+    function abrirWhatsApp(ev) {
+      if (!currentPublicUrl) {
+        if (ev) ev.preventDefault();
+        const btnWpp = document.getElementById('btnWpp');
+        if (btnWpp) {
+          btnWpp.innerText = 'Aguarde gerar o link...';
+          setTimeout(() => {
+            if (!currentPublicUrl) btnWpp.innerText = 'Aguardando link...';
+          }, 2000);
+        }
+        return false;
+      }
+      const btnWpp = document.getElementById('btnWpp');
+      if (btnWpp) {
+        btnWpp.href = montarUrlWhatsApp(currentPublicUrl);
+      }
+      return true;
+    }
+
     function aplicarUrl(url, isPublic, provedor, erroMsg) {
-      currentPublicUrl = url;
+      const targetUrl = normalizarUrlSistema(url);
+      currentPublicUrl = targetUrl;
       const badge = document.getElementById('statusBadge');
       const notice = document.getElementById('tunnelNotice');
       const btnRetry = document.getElementById('btnRetry');
@@ -1123,15 +1158,25 @@ ${localAltSection}
       btnRetry.disabled = false;
       btnRetry.innerText = 'Reconectar Túnel';
 
-      document.getElementById('urlBox').innerText = url;
+      document.getElementById('urlBox').innerText = targetUrl;
       try {
-        document.getElementById('qrBox').innerHTML = createQrSvg(url);
+        document.getElementById('qrBox').innerHTML = createQrSvg(targetUrl);
       } catch (err) {
         document.getElementById('qrBox').innerHTML = '<div class="qr-loading">Não foi possível gerar o QR Code para este endereço.</div>';
       }
 
-      const msgWpp = 'Acesse a Plataforma do Clube de Desbravadores para cadastrar suas especialidades e preencher seu Cartão Virtual: ' + url;
-      document.getElementById('btnWpp').href = 'https://wa.me/?text=' + encodeURIComponent(msgWpp);
+      const btnCopy = document.getElementById('btnCopy');
+      if (btnCopy) {
+        btnCopy.disabled = false;
+        btnCopy.innerText = 'Copiar Link';
+      }
+      const btnWpp = document.getElementById('btnWpp');
+      if (btnWpp) {
+        btnWpp.href = montarUrlWhatsApp(targetUrl);
+        btnWpp.classList.remove('btn-disabled');
+        btnWpp.setAttribute('aria-disabled', 'false');
+        btnWpp.innerText = 'Enviar pelo WhatsApp';
+      }
     }
 
     async function copiarLink() {
