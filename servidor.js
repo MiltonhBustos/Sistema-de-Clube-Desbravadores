@@ -495,6 +495,35 @@ function isDirectLocalhost(req) {
   return true;
 }
 
+function isLocalNetworkRequest(req) {
+  const h = (req && req.headers) || {};
+  if (
+    h['cf-connecting-ip'] ||
+    h['cf-ray'] ||
+    h['x-forwarded-for'] ||
+    h['x-forwarded-host'] ||
+    h['x-forwarded-proto']
+  ) {
+    return false;
+  }
+  const hostHeader = String(h.host || '').trim().toLowerCase();
+  if (hostHeader.includes('trycloudflare.com') || hostHeader.includes('.loca.lt')) {
+    return false;
+  }
+  if (isLoopbackSocket(req)) return true;
+  const raw = String((req && req.socket && req.socket.remoteAddress) || '').replace(/^::ffff:/, '');
+  if (
+    /^10\./.test(raw) ||
+    /^192\.168\./.test(raw) ||
+    /^172\.(1[6-9]|2\d|3[0-1])\./.test(raw) ||
+    /^f[cd][0-9a-f]{2}:/i.test(raw) ||
+    /^fe80:/i.test(raw)
+  ) {
+    return true;
+  }
+  return false;
+}
+
 function isAllowedMutationOrigin(req) {
   const origin = req && req.headers && req.headers.origin;
   if (!origin) return true;
@@ -935,9 +964,13 @@ function createQrSvg(text, quietZone = 4) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" role="img" aria-label="QR Code de acesso ao sistema" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${parts.join('')}" fill="#000000"/></svg>`;
 }
 
-function renderQrPage(localUrl) {
-  const safeLocalHtml = escapeHtml(localUrl);
-  const safeLocalJs = JSON.stringify(localUrl).replace(/</g, '\\u003c');
+function renderQrPage(localUrl, { showLocalAlt = true } = {}) {
+  const effectiveLocalUrl = showLocalAlt && localUrl ? localUrl : '';
+  const safeLocalHtml = escapeHtml(effectiveLocalUrl);
+  const safeLocalJs = JSON.stringify(effectiveLocalUrl).replace(/</g, '\\u003c');
+  const localAltSection = effectiveLocalUrl
+    ? `\n    <div class="local-alt">\n      Link alternativo para rede Wi-Fi local: <code>${safeLocalHtml}</code>\n    </div>\n`
+    : '';
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1049,18 +1082,15 @@ function renderQrPage(localUrl) {
       </ol>
     </div>
 
-    <div class="local-alt">
-      Link alternativo para rede Wi-Fi local: <code>${safeLocalHtml}</code>
-    </div>
-
-    <a href="/" class="btn btn-back">Voltar ao Sistema no Computador</a>
+${localAltSection}
+    <a href="/" class="btn btn-back">Voltar ao Sistema</a>
   </div>
 
   <script>
     ${createQrSvg.toString()}
 
     let currentPublicUrl = '';
-    const fallbackLocalUrl = ${safeLocalJs};
+    const fallbackLocalUrl = ${safeLocalJs} || (window.location.origin + '/');
     const MAX_POLL_ATTEMPTS = 12;
     let pollAttempts = 0;
     let pollErrors = 0;
@@ -1204,13 +1234,14 @@ function renderQrPage(localUrl) {
 
 function getTunnelPayload(req, fallbackPort) {
   const port = getActivePort(fallbackPort, req);
+  const allowLocal = isLocalNetworkRequest(req);
   return {
     ativo: tunnelState.ativo,
     status: tunnelState.status,
     url: tunnelState.url,
     provedor: tunnelState.provedor,
     erro: tunnelState.erro,
-    url_local: `http://${getPrimaryIP()}:${port}/`
+    url_local: allowLocal ? `http://${getPrimaryIP()}:${port}/` : null
   };
 }
 
@@ -1755,7 +1786,8 @@ function createRequestHandler(options = {}) {
 
       if (pathname === '/qrcode') {
         const activePort = getActivePort(fallbackPort, req);
-        const mobileUrl = `http://${getPrimaryIP()}:${activePort}/`;
+        const allowLocal = isLocalNetworkRequest(req);
+        const mobileUrl = allowLocal ? `http://${getPrimaryIP()}:${activePort}/` : '';
         res.writeHead(200, {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': 'no-store',
@@ -1765,7 +1797,7 @@ function createRequestHandler(options = {}) {
         if (method === 'HEAD') {
           res.end();
         } else {
-          res.end(renderQrPage(mobileUrl));
+          res.end(renderQrPage(mobileUrl, { showLocalAlt: allowLocal }));
         }
         return;
       }
@@ -1970,6 +2002,8 @@ function createRequestHandler(options = {}) {
         }
         if (initialPolicy.isAuthRequiredDoc || canonicalPolicy.isAuthRequiredDoc) {
           headers['Cache-Control'] = 'no-store';
+        } else if (canonicalLower.startsWith('/assets/emblemas/')) {
+          headers['Cache-Control'] = 'public, max-age=86400';
         }
 
         res.writeHead(200, headers);

@@ -159,14 +159,17 @@
       padding: 24px 28px 28px;
     }
     .auth-alert {
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-radius: var(--radius);
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.4;
       margin-bottom: 16px;
-      background: var(--rose-50);
-      color: var(--rose-700);
-      border: 1px solid var(--rose-100);
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1.5px solid #dc2626;
+      border-left: 4px solid #dc2626;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.14);
       overflow-wrap: anywhere;
     }
     .auth-form {
@@ -409,6 +412,8 @@
     .btn-dark:hover { background: var(--slate-800); }
     .btn-success { background: var(--emerald-700); color: var(--white); }
     .btn-success:hover { background: #065f46; }
+    .btn-danger { background: var(--rose-700); color: var(--white); }
+    .btn-danger:hover { background: #9f1239; }
     .btn-secondary {
       background: var(--slate-100);
       color: var(--slate-700);
@@ -755,23 +760,24 @@
     }
     .catalog-items-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 12px;
     }
     .catalog-check-card {
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 9px 11px;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
       border: 1px solid var(--slate-200);
-      border-radius: 6px;
+      border-radius: 10px;
       cursor: pointer;
       background: var(--white);
-      transition: border-color 0.12s, background 0.12s;
+      transition: border-color 0.14s, background 0.14s, box-shadow 0.14s;
     }
     .catalog-check-card:hover {
       border-color: var(--blue-600);
       background: #f8fbff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.08);
     }
     .catalog-check-card.selected {
       border-color: var(--blue-600);
@@ -780,27 +786,131 @@
     .catalog-check-card.owned {
       background: var(--slate-50);
       border-color: var(--slate-200);
-      opacity: 0.78;
+      opacity: 0.85;
     }
     .catalog-check-card input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      margin-top: 2px;
+      width: 18px;
+      height: 18px;
+      margin: 0;
       accent-color: var(--blue-600);
       flex-shrink: 0;
       cursor: pointer;
     }
+    .catalog-emblem-btn,
+    .esp-table-emblem-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      cursor: zoom-in;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .catalog-emblem-btn {
+      width: 78px;
+      height: 78px;
+      padding: 5px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .esp-table-emblem-btn {
+      width: 60px;
+      height: 60px;
+      padding: 4px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+    }
+    .catalog-emblem-btn:hover,
+    .esp-table-emblem-btn:hover {
+      transform: scale(1.06);
+      border-color: var(--blue-600);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+    }
+    .catalog-emblem-btn:focus-visible,
+    .esp-table-emblem-btn:focus-visible {
+      outline: 2px solid var(--blue-600);
+      outline-offset: 2px;
+    }
+    .emblem-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .emblem-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.76rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+    }
+    .esp-cell-with-emblem {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .esp-cell-name {
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.3;
+      min-width: 0;
+    }
+    .emblem-modal-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 6px 0 4px;
+    }
+    .emblem-modal-stage {
+      width: 210px;
+      height: 210px;
+      max-width: 68vw;
+      max-height: 68vw;
+      padding: 16px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .emblem-modal-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .emblem-modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      align-items: center;
+    }
     .catalog-item-info { flex: 1; min-width: 0; }
     .catalog-item-name {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--slate-900);
       line-height: 1.3;
     }
     .catalog-item-sub {
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       color: var(--slate-600);
-      margin-top: 2px;
+      margin-top: 4px;
       display: flex;
       gap: 6px;
       align-items: center;
@@ -855,20 +965,36 @@
        ========================================================================= */
     .classes-selector-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 20px;
+    }
+    @media (max-width: 1179px) {
+      .classes-selector-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 720px) {
+      .classes-selector-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 420px) {
+      .classes-selector-grid {
+        grid-template-columns: 1fr;
+      }
     }
     .class-pill-card {
       background: var(--white);
       border: 1px solid var(--slate-200);
       border-top: 4px solid var(--slate-400);
       border-radius: var(--radius);
-      padding: 13px 14px;
+      padding: 12px 11px;
       cursor: pointer;
       text-align: left;
       transition: box-shadow 0.15s;
       box-shadow: var(--shadow-sm);
+      min-width: 0;
     }
     .class-pill-card:hover { box-shadow: var(--shadow); }
     .class-pill-card.active {
@@ -1284,7 +1410,10 @@
       .catalog-division-group { padding: 12px 14px; }
       .catalog-division-title { font-size: 0.78rem; flex-wrap: wrap; gap: 4px; }
       .catalog-items-grid { grid-template-columns: 1fr; }
-      .catalog-check-card { min-height: 48px; }
+      .catalog-check-card { min-height: 84px; padding: 10px 12px; gap: 10px; }
+      .catalog-emblem-btn { width: 68px; height: 68px; }
+      .esp-table-emblem-btn { width: 56px; height: 56px; }
+      .esp-cell-with-emblem { justify-content: flex-end; gap: 10px; }
       .catalog-item-sub { font-size: 0.78rem; }
       .bulk-sticky-bar { position: static; flex-direction: column; align-items: stretch; padding: 14px; }
       .bulk-options { flex-direction: column; align-items: stretch; gap: 10px; }
@@ -1383,7 +1512,7 @@
       </div>
 
       <div class="auth-body">
-        <div id="authErrorBox" class="auth-alert hidden" role="alert"></div>
+        <div id="authErrorBox" class="auth-alert hidden" role="alert" aria-live="assertive" tabindex="-1"></div>
 
         <!-- Formulário de Login -->
         <form id="formLogin" class="auth-form" onsubmit="realizarLogin(event)">
@@ -1396,7 +1525,7 @@
             <label for="loginPassword">Senha</label>
             <div class="pwd-wrapper">
               <input type="password" id="loginPassword" class="form-input" required autocomplete="current-password" placeholder="Digite sua senha">
-              <button type="button" class="btn-pwd-toggle" onclick="togglePasswordVisibility('loginPassword')" aria-label="Mostrar ou ocultar senha">
+              <button type="button" class="btn-pwd-toggle" onclick="togglePasswordVisibility('loginPassword', this)" aria-label="Mostrar ou ocultar senha" aria-pressed="false">
                 <svg class="svg-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
@@ -1418,28 +1547,28 @@
           <div class="form-row-2">
             <div class="form-field">
               <label for="regUsername">Login de Acesso *</label>
-              <input type="text" id="regUsername" class="form-input" required placeholder="Ex: lucas.andrade" pattern="[a-zA-Z0-9._-]{3,30}">
+              <input type="text" id="regUsername" name="username" class="form-input" required placeholder="Ex: lucas.andrade" pattern="[a-zA-Z0-9._\-]{3,30}" title="Use de 3 a 30 caracteres: letras, números, ponto, underline ou hífen.">
             </div>
             <div class="form-field">
               <label for="regNascimento">Data de Nascimento</label>
-              <input type="date" id="regNascimento" class="form-input">
+              <input type="date" id="regNascimento" name="data_nascimento" class="form-input">
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-field">
-              <label for="regClube">Clube</label>
-              <input type="text" id="regClube" class="form-input" value="Clube de Desbravadores">
+              <label id="labelRegClube" for="regClube">Clube</label>
+              <input type="text" id="regClube" name="clube" aria-labelledby="labelRegClube" class="form-input" value="Clube de Desbravadores">
             </div>
             <div class="form-field">
-              <label for="regUnidade">Unidade</label>
-              <input type="text" id="regUnidade" class="form-input" placeholder="Ex: Unidade Falcão">
+              <label id="labelRegUnidade" for="regUnidade">Unidade</label>
+              <input type="text" id="regUnidade" name="unidade" aria-labelledby="labelRegUnidade" class="form-input" placeholder="Ex: Unidade Falcão">
             </div>
           </div>
 
           <div class="form-field">
             <label for="regCargo">Função no Clube</label>
-            <select id="regCargo" class="form-input">
+            <select id="regCargo" name="cargo" class="form-input">
               <option value="Desbravador">Desbravador(a)</option>
               <option value="Capitão de Unidade">Capitão / Secretário de Unidade</option>
               <option value="Conselheiro(a)">Conselheiro(a)</option>
@@ -1451,11 +1580,21 @@
           <div class="form-row-2">
             <div class="form-field">
               <label for="regSenha">Criar Senha * (mín. 6)</label>
-              <input type="password" id="regSenha" class="form-input" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 dígitos">
+              <div class="pwd-wrapper">
+                <input type="password" id="regSenha" name="password" class="form-input" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+                <button type="button" class="btn-pwd-toggle" onclick="togglePasswordVisibility('regSenha', this)" aria-label="Mostrar ou ocultar senha" aria-pressed="false">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
             </div>
             <div class="form-field">
               <label for="regSenhaConf">Confirmar Senha *</label>
-              <input type="password" id="regSenhaConf" class="form-input" required minlength="6" autocomplete="new-password" placeholder="Repita a senha">
+              <div class="pwd-wrapper">
+                <input type="password" id="regSenhaConf" name="password_confirm" class="form-input" required minlength="6" autocomplete="new-password" placeholder="Repita a senha">
+                <button type="button" class="btn-pwd-toggle" onclick="togglePasswordVisibility('regSenhaConf', this)" aria-label="Mostrar ou ocultar confirmação de senha" aria-pressed="false">
+                  <svg class="svg-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1520,9 +1659,9 @@
         <span class="module-badge" id="navBadgeFaixa">0</span>
       </button>
 
-      <button type="button" class="module-tab" id="navModLote" onclick="alternarModulo('lote')">
+      <button type="button" class="module-tab" id="navModLote" onclick="alternarModulo('lote')" title="Adicionar Múltiplas Especialidades pelo Catálogo" aria-label="Catálogo — Adicionar Múltiplas Especialidades">
         <svg class="svg-icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-        Adicionar Múltiplas (Catálogo)
+        Catálogo
       </button>
 
       <button type="button" class="module-tab" id="navModClasses" onclick="alternarModulo('classes')">
@@ -1599,7 +1738,7 @@
             <span class="search-icon-pos" aria-hidden="true">
               <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </span>
-            <input type="search" id="searchInput" class="search-input" placeholder="Filtrar minhas especialidades por nome, código ou instrutor..." oninput="carregarTabela()">
+            <input type="search" id="searchInput" class="search-input" placeholder="Buscar por nome, código ou instrutor..." aria-label="Buscar minhas especialidades por nome, código ou instrutor" oninput="carregarTabela()">
           </div>
 
           <select id="areaFilter" class="select-control" onchange="carregarTabela()" aria-label="Filtrar por Área">
@@ -1698,7 +1837,7 @@
             <span class="search-icon-pos" aria-hidden="true">
               <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </span>
-            <input type="search" id="catSearchInput" class="search-input" list="catalogoSugestoesList" placeholder="Pesquisar no catálogo (ex: Agricultura, Apicultura, Sábado, Orquídeas, Natação)..." oninput="renderizarCatalogoLote()">
+            <input type="search" id="catSearchInput" class="search-input" list="catalogoSugestoesList" placeholder="Pesquisar especialidade no catálogo..." aria-label="Pesquisar especialidade no catálogo oficial" oninput="renderizarCatalogoLote()">
             <datalist id="catalogoSugestoesList"></datalist>
           </div>
 
@@ -1884,12 +2023,12 @@
           </div>
           <div class="form-row-2">
             <div class="form-field">
-              <label for="perfClube">Clube</label>
-              <input type="text" id="perfClube" class="form-input">
+              <label id="labelPerfClube" for="perfClube">Clube</label>
+              <input type="text" id="perfClube" name="clube" aria-labelledby="labelPerfClube" class="form-input">
             </div>
             <div class="form-field">
-              <label for="perfUnidade">Unidade</label>
-              <input type="text" id="perfUnidade" class="form-input">
+              <label id="labelPerfUnidade" for="perfUnidade">Unidade</label>
+              <input type="text" id="perfUnidade" name="unidade" aria-labelledby="labelPerfUnidade" class="form-input">
             </div>
           </div>
           <div class="form-row-2">
@@ -1925,6 +2064,47 @@
           </div>
           <button type="submit" class="btn btn-dark">Atualizar Minha Senha</button>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: CONFIRMAÇÃO DE AÇÃO (SUBSTITUI window.confirm NATIVO)
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modalConfirmacao" role="alertdialog" aria-modal="true" aria-labelledby="modalConfirmTitle" aria-describedby="modalConfirmMsg">
+    <div class="modal-window" style="max-width:440px;">
+      <div class="modal-head">
+        <h2 id="modalConfirmTitle">Confirmar Ação</h2>
+        <button type="button" class="btn-close-modal" onclick="resolverConfirmacao(false)" aria-label="Fechar janela">
+          <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-content">
+        <p id="modalConfirmMsg" style="font-size:0.92rem; color:var(--slate-700); line-height:1.5;"></p>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+          <button type="button" class="btn btn-secondary" id="btnConfirmCancelar" onclick="resolverConfirmacao(false)">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="btnConfirmOk" onclick="resolverConfirmacao(true)">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: VISUALIZAÇÃO AMPLIADA DO EMBLEMA DA ESPECIALIDADE
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modalEmblema" role="dialog" aria-modal="true" aria-labelledby="modalEmblemaTitle" onclick="if(event.target===this) fecharModal('modalEmblema')">
+    <div class="modal-window" style="max-width:420px;">
+      <div class="modal-head">
+        <h2 id="modalEmblemaTitle">Emblema da Especialidade</h2>
+        <button type="button" class="btn-close-modal" onclick="fecharModal('modalEmblema')" aria-label="Fechar visualização do emblema">
+          <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-content">
+        <div class="emblem-modal-body">
+          <div class="emblem-modal-stage" id="modalEmblemaStage"></div>
+          <div class="emblem-modal-meta" id="modalEmblemaMeta"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -2098,15 +2278,68 @@
       document.getElementById('authErrorBox').classList.add('hidden');
     }
 
+    function formatarDataBR(valor) {
+      if (!valor) return '';
+      const str = String(valor).trim();
+      const matchIso = str.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|[T\s])/);
+      if (matchIso) {
+        return `${matchIso[3]}/${matchIso[2]}/${matchIso[1]}`;
+      }
+      const parsed = new Date(str);
+      if (!Number.isNaN(parsed.getTime())) {
+        return parsed.toLocaleDateString('pt-BR');
+      }
+      return str;
+    }
+
     function mostrarErroAuth(msg) {
       const box = document.getElementById('authErrorBox');
       box.innerText = msg;
       box.classList.remove('hidden');
+      if (typeof box.scrollIntoView === 'function') {
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      if (typeof box.focus === 'function') {
+        box.focus({ preventScroll: true });
+      }
     }
 
-    function togglePasswordVisibility(inputId) {
+    function togglePasswordVisibility(inputId, btnEl) {
       const inp = document.getElementById(inputId);
-      inp.type = inp.type === 'password' ? 'text' : 'password';
+      if (!inp) return;
+      const showing = inp.type === 'password';
+      inp.type = showing ? 'text' : 'password';
+      if (btnEl) {
+        btnEl.setAttribute('aria-pressed', showing ? 'true' : 'false');
+      }
+    }
+
+    let confirmResolver = null;
+    function abrirConfirmacao({ titulo = 'Confirmar Ação', mensagem = '', textoConfirmar = 'Confirmar', variante = 'primary' } = {}) {
+      if (confirmResolver) {
+        const prev = confirmResolver;
+        confirmResolver = null;
+        prev(false);
+      }
+      document.getElementById('modalConfirmTitle').innerText = titulo;
+      document.getElementById('modalConfirmMsg').innerText = mensagem;
+      const btnOk = document.getElementById('btnConfirmOk');
+      btnOk.innerText = textoConfirmar;
+      btnOk.className = variante === 'danger' ? 'btn btn-danger' : (variante === 'success' ? 'btn btn-success' : 'btn btn-primary');
+      document.getElementById('modalConfirmacao').style.display = 'flex';
+      btnOk.focus();
+      return new Promise((resolve) => {
+        confirmResolver = resolve;
+      });
+    }
+
+    function resolverConfirmacao(resultado) {
+      document.getElementById('modalConfirmacao').style.display = 'none';
+      if (confirmResolver) {
+        const fn = confirmResolver;
+        confirmResolver = null;
+        fn(Boolean(resultado));
+      }
     }
 
     function sincronizarAbasPadraoUi() {
@@ -2167,6 +2400,7 @@
 
       fecharModal('modalEspecialidade');
       fecharModal('modalPerfil');
+      fecharModal('modalEmblema');
       const formEsp = document.getElementById('formEspecialidade');
       const formPerf = document.getElementById('formPerfil');
       const formSenha = document.getElementById('formSenha');
@@ -2668,6 +2902,91 @@
       return 'badge-diff-medio';
     }
 
+    const SAFE_EMBLEM_URL_RE = /^\/assets\/emblemas\/[A-Za-z0-9_-]+\.(png|jpg|jpeg|webp|svg)$/i;
+
+    function getSafeEmblemUrl(url) {
+      return (typeof url === 'string' && SAFE_EMBLEM_URL_RE.test(url)) ? url : '';
+    }
+
+    function renderEmblemaButton(item, variant = 'table') {
+      const safeUrl = getSafeEmblemUrl(item.emblema_url);
+      const cls = variant === 'catalog' ? 'catalog-emblem-btn' : 'esp-table-emblem-btn';
+      const nome = item.nome || 'Especialidade';
+      const codigo = item.codigo_dsa || '';
+      const area = item.area_nome || '';
+      const cor = /^#[0-9a-fA-F]{3,8}$/.test(item.area_cor || '') ? item.area_cor : '#1d4ed8';
+      const dificuldade = item.dificuldade || '';
+      const divisao = item.divisao || '';
+      const initials = (codigo || nome.slice(0, 2)).slice(0, 6);
+
+      const inner = safeUrl
+        ? `<img class="emblem-img" src="${escapeHtml(safeUrl)}" alt="Emblema de ${escapeHtml(nome)}" loading="lazy" decoding="async">`
+        : `<span class="emblem-fallback" style="background:${escapeHtml(cor)};">${escapeHtml(initials)}</span>`;
+
+      return `
+        <button
+          type="button"
+          class="${cls}"
+          title="Ampliar emblema de ${escapeHtml(nome)}"
+          aria-label="Ampliar emblema de ${escapeHtml(nome)}"
+          data-emblema-url="${escapeHtml(safeUrl)}"
+          data-nome="${escapeHtml(nome)}"
+          data-codigo="${escapeHtml(codigo)}"
+          data-area="${escapeHtml(area)}"
+          data-cor="${escapeHtml(cor)}"
+          data-dificuldade="${escapeHtml(dificuldade)}"
+          data-divisao="${escapeHtml(divisao)}"
+          onclick="abrirModalEmblema(event, this)"
+        >${inner}</button>
+      `;
+    }
+
+    function abrirModalEmblema(e, btn) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if (!btn) return;
+      const url = getSafeEmblemUrl(btn.dataset.emblemaUrl);
+      const nome = btn.dataset.nome || 'Especialidade';
+      const codigo = btn.dataset.codigo || '';
+      const area = btn.dataset.area || '';
+      const cor = /^#[0-9a-fA-F]{3,8}$/.test(btn.dataset.cor || '') ? btn.dataset.cor : '#1d4ed8';
+      const dificuldade = btn.dataset.dificuldade || '';
+      const divisao = btn.dataset.divisao || '';
+
+      const titleEl = document.getElementById('modalEmblemaTitle');
+      const stageEl = document.getElementById('modalEmblemaStage');
+      const metaEl = document.getElementById('modalEmblemaMeta');
+      if (!titleEl || !stageEl || !metaEl) return;
+
+      titleEl.innerText = nome;
+      if (url) {
+        stageEl.innerHTML = `<img src="${escapeHtml(url)}" alt="Emblema oficial de ${escapeHtml(nome)}">`;
+      } else {
+        const initials = (codigo || nome.slice(0, 2)).slice(0, 6);
+        stageEl.innerHTML = `<span class="emblem-fallback" style="background:${escapeHtml(cor)}; font-size:1.4rem;">${escapeHtml(initials)}</span>`;
+      }
+
+      const chips = [];
+      if (codigo) chips.push(`<code>${escapeHtml(codigo)}</code>`);
+      if (area) chips.push(`<span class="badge badge-area">${escapeHtml(area)}</span>`);
+      if (dificuldade) chips.push(`<span class="badge ${getDiffBadgeClass(dificuldade)}">${escapeHtml(dificuldade)}</span>`);
+      if (divisao) chips.push(`<span style="width:100%; font-size:0.8rem; color:var(--slate-600);">${escapeHtml(divisao)}</span>`);
+      metaEl.innerHTML = chips.join('');
+
+      document.getElementById('modalEmblema').classList.add('open');
+    }
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        const modal = document.getElementById('modalEmblema');
+        if (modal && modal.classList.contains('open')) {
+          fecharModal('modalEmblema');
+        }
+      }
+    });
+
     function renderTabela(items) {
       const theadRow = document.getElementById('tableHeaderRow');
       const tbody = document.getElementById('specialtiesTableBody');
@@ -2710,7 +3029,12 @@
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td data-label="#" style="font-weight:700; color:var(--slate-600);">${item.numero_ordem}</td>
-            <td data-label="Especialidade"><strong>${escapeHtml(item.nome)}</strong></td>
+            <td data-label="Especialidade">
+              <div class="esp-cell-with-emblem">
+                ${renderEmblemaButton(item, 'table')}
+                <strong class="esp-cell-name">${escapeHtml(item.nome)}</strong>
+              </div>
+            </td>
             <td data-label="Código"><code>${escapeHtml(item.codigo_dsa || '-')}</code></td>
             <td data-label="Nível"><span class="badge ${getDiffBadgeClass(item.dificuldade)}">${escapeHtml(item.dificuldade)}</span></td>
             <td data-label="Área Oficial"><span class="badge badge-area">${escapeHtml(item.area_nome)}</span></td>
@@ -2745,7 +3069,12 @@
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td data-label="#" style="font-weight:700; color:var(--slate-600);">${item.numero_ordem}</td>
-            <td data-label="Especialidade"><strong>${escapeHtml(item.nome)}</strong></td>
+            <td data-label="Especialidade">
+              <div class="esp-cell-with-emblem">
+                ${renderEmblemaButton(item, 'table')}
+                <strong class="esp-cell-name">${escapeHtml(item.nome)}</strong>
+              </div>
+            </td>
             <td data-label="Código"><code>${escapeHtml(item.codigo_dsa || '-')}</code></td>
             <td data-label="Nível"><span class="badge ${getDiffBadgeClass(item.dificuldade)}">${escapeHtml(item.dificuldade)}</span></td>
             <td data-label="Área Oficial"><span class="badge badge-area">${escapeHtml(item.area_nome)}</span></td>
@@ -2799,7 +3128,13 @@
     }
 
     async function concluirMeta(id) {
-      if (!confirm('Confirmar conclusão desta especialidade e movê-la para sua Faixa?')) return;
+      const confirmado = await abrirConfirmacao({
+        titulo: 'Concluir Meta de Especialidade',
+        mensagem: 'Confirmar conclusão desta especialidade e movê-la para sua Faixa?',
+        textoConfirmar: 'Concluir e Mover para Faixa',
+        variante: 'success'
+      });
+      if (!confirmado) return;
       const epoch = sessionEpoch;
       try {
         const { json } = await apiFetch(`/api/especialidades/${id}/concluir-meta`, { method: 'POST' });
@@ -2818,7 +3153,13 @@
     }
 
     async function excluirEspecialidade(id, nome) {
-      if (!confirm(`Deseja remover '${nome}' do seu repertório?`)) return;
+      const confirmado = await abrirConfirmacao({
+        titulo: 'Remover Especialidade',
+        mensagem: `Deseja remover '${nome}' do seu repertório?`,
+        textoConfirmar: 'Remover',
+        variante: 'danger'
+      });
+      if (!confirmado) return;
       const epoch = sessionEpoch;
       try {
         const { json } = await apiFetch(`/api/especialidades/${id}`, { method: 'DELETE' });
@@ -3032,6 +3373,7 @@
                   ${checked ? 'checked' : ''}
                   onchange="toggleSelecaoItemLote(${esp.id}, this.checked)"
                 >
+                ${renderEmblemaButton(esp, 'catalog')}
                 <div class="catalog-item-info">
                   <div class="catalog-item-name">${escapeHtml(esp.nome)}</div>
                   <div class="catalog-item-sub">
@@ -3153,7 +3495,7 @@
               <span>${c.avancada.investido ? 'Investido' : `${c.avancada.concluidos}/${c.avancada.total}`}</span>
             </div>
             ${c.avancada.investido && c.avancada.data_investidura
-              ? `<div class="class-pill-stats"><span>Inv. Avançada: ${escapeHtml(c.avancada.data_investidura)}</span></div>`
+              ? `<div class="class-pill-stats"><span>Inv. Avançada: ${escapeHtml(formatarDataBR(c.avancada.data_investidura))}</span></div>`
               : ''}
           `;
           grid.appendChild(btn);
@@ -3258,7 +3600,7 @@
                     <strong>${escapeHtml(req.codigo_req)}.</strong> ${escapeHtml(req.descricao)}
                   </div>
                   <div class="req-meta-bar">
-                    <span>Status: <strong>${req.concluido ? `Cumprido em ${escapeHtml(req.data_conclusao || '-')}` : 'Pendente'}</strong></span>
+                    <span>Status: <strong>${req.concluido ? `Cumprido em ${escapeHtml(formatarDataBR(req.data_conclusao) || '-')}` : 'Pendente'}</strong></span>
                     <input
                       type="text"
                       class="req-sign-input"
@@ -3437,8 +3779,8 @@
                 <span>${c.regular.investido ? 'INVESTIDO' : `${c.regular.percentual}%`}</span>
               </div>
               <div class="vc-class-content">
-                <div><strong>Regular:</strong> ${c.regular.concluidos}/${c.regular.total} reqs ${c.regular.data_investidura ? `(${escapeHtml(c.regular.data_investidura)})` : ''}</div>
-                <div><strong>${escapeHtml(c.nome_avancada)}:</strong> ${c.avancada.concluidos}/${c.avancada.total} reqs${c.avancada.investido ? ` - Investido${c.avancada.data_investidura ? ` (${escapeHtml(c.avancada.data_investidura)})` : ''}` : ''}</div>
+                <div><strong>Regular:</strong> ${c.regular.concluidos}/${c.regular.total} reqs ${c.regular.data_investidura ? `(${escapeHtml(formatarDataBR(c.regular.data_investidura))})` : ''}</div>
+                <div><strong>${escapeHtml(c.nome_avancada)}:</strong> ${c.avancada.concluidos}/${c.avancada.total} reqs${c.avancada.investido ? ` - Investido${c.avancada.data_investidura ? ` (${escapeHtml(formatarDataBR(c.avancada.data_investidura))})` : ''}` : ''}</div>
                 ${c.instrutor_avaliador ? `<div style="color:var(--slate-600);">Aval.: ${escapeHtml(c.instrutor_avaliador)}</div>` : ''}
               </div>
             </div>
@@ -3581,6 +3923,7 @@
       if (e.key === 'Escape') {
         fecharModal('modalEspecialidade');
         fecharModal('modalPerfil');
+        if (confirmResolver) resolverConfirmacao(false);
       }
     });
 
@@ -3588,6 +3931,10 @@
       document.getElementById(mId).addEventListener('click', (e) => {
         if (e.target.id === mId) fecharModal(mId);
       });
+    });
+
+    document.getElementById('modalConfirmacao').addEventListener('click', (e) => {
+      if (e.target.id === 'modalConfirmacao') resolverConfirmacao(false);
     });
 
     async function salvarEspecialidade(e) {
