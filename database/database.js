@@ -5,7 +5,7 @@ const { DatabaseSync } = require('node:sqlite');
 const fs = require('fs');
 const path = require('path');
 const { especialidadesFaixa, especialidadesMetas } = require('./seedData');
-const { catalogoAreas, buildCatalogoCompleto, definicoesMestrados } = require('./catalogoDSA');
+const { catalogoAreas, buildCatalogoCompleto, definicoesMestrados, resolverEmblemaUrl } = require('./catalogoDSA');
 const { catalogoClasses } = require('./classesDSA');
 const { hashPassword, verifyPassword, generateSessionToken, hashSessionToken } = require('./auth');
 
@@ -870,6 +870,7 @@ function getCatalogoEspecialidades(usuarioId, filtros = {}) {
     const statusUser = userEspMap.get(r.nome.trim().toLowerCase()) || null;
     return {
       ...r,
+      emblema_url: resolverEmblemaUrl(r.codigo_dsa, r.nome),
       ja_possui: Boolean(statusUser),
       status_usuario: statusUser ? statusUser.tipo : null
     };
@@ -1002,6 +1003,7 @@ function getEspecialidades(usuarioId, filtros = {}) {
       e.catalogo_id,
       e.nome,
       e.codigo_dsa,
+      c.codigo_dsa as cat_codigo_dsa,
       e.dificuldade,
       e.tipo,
       e.na_faixa,
@@ -1016,6 +1018,7 @@ function getEspecialidades(usuarioId, filtros = {}) {
       a.icone as area_icone
     FROM usuario_especialidades e
     JOIN areas a ON e.area_id = a.id
+    LEFT JOIN catalogo_especialidades c ON c.id = e.catalogo_id
     WHERE e.usuario_id = ?
   `;
   const params = [usuarioId];
@@ -1051,26 +1054,33 @@ function getEspecialidades(usuarioId, filtros = {}) {
   query += ' ORDER BY e.nome COLLATE NOCASE ASC';
 
   const rows = db.prepare(query).all(...params);
-  return rows.map((r, index) => ({
-    ...r,
-    numero_ordem: index + 1,
-    na_faixa: Boolean(r.na_faixa),
-    no_sgc: Boolean(r.no_sgc)
-  }));
+  return rows.map((r, index) => {
+    const { cat_codigo_dsa, ...rest } = r;
+    return {
+      ...rest,
+      emblema_url: resolverEmblemaUrl(r.codigo_dsa || cat_codigo_dsa, r.nome),
+      numero_ordem: index + 1,
+      na_faixa: Boolean(r.na_faixa),
+      no_sgc: Boolean(r.no_sgc)
+    };
+  });
 }
 
 function getEspecialidadeById(usuarioId, id) {
   const db = getDb();
   const row = db.prepare(`
-    SELECT e.*, a.nome as area_nome, a.cor as area_cor, a.icone as area_icone
+    SELECT e.*, c.codigo_dsa as cat_codigo_dsa, a.nome as area_nome, a.cor as area_cor, a.icone as area_icone
     FROM usuario_especialidades e
     JOIN areas a ON e.area_id = a.id
+    LEFT JOIN catalogo_especialidades c ON c.id = e.catalogo_id
     WHERE e.id = ? AND e.usuario_id = ?
   `).get(id, usuarioId);
 
   if (!row) return null;
+  const { cat_codigo_dsa, ...rest } = row;
   return {
-    ...row,
+    ...rest,
+    emblema_url: resolverEmblemaUrl(row.codigo_dsa || cat_codigo_dsa, row.nome),
     na_faixa: Boolean(row.na_faixa),
     no_sgc: Boolean(row.no_sgc)
   };

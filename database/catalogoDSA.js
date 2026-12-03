@@ -1,6 +1,8 @@
 // database/catalogoDSA.js
 // Catálogo Oficial Completo de Áreas, Divisões, Especialidades e Mestrados dos Desbravadores (DSA)
 
+const fs = require('fs');
+const path = require('path');
 const { especialidadesFaixa, especialidadesMetas } = require('./seedData');
 
 const catalogoAreas = [
@@ -415,8 +417,70 @@ const definicoesMestrados = [
   }
 ];
 
+let _emblemasCache = null;
+
+function normalizarNomeEmblema(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s*-\s*/g, ' ')
+    .replace(/[(),./]/g, ' ')
+    .replace(/\biv\b/g, '4')
+    .replace(/\biii\b/g, '3')
+    .replace(/\bii\b/g, '2')
+    .replace(/\bi\b/g, '1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function getEmblemasCache() {
+  if (_emblemasCache) return _emblemasCache;
+  const byCode = new Map();
+  const byName = new Map();
+  const dir = path.resolve(__dirname, '..', 'assets', 'emblemas');
+  try {
+    if (fs.existsSync(dir)) {
+      const files = fs.readdirSync(dir);
+      for (const file of files) {
+        const ext = path.extname(file).toLowerCase();
+        if (!['.png', '.jpg', '.jpeg', '.webp', '.svg'].includes(ext)) continue;
+        const code = path.basename(file, ext).toUpperCase();
+        byCode.set(code, `/assets/emblemas/${file}`);
+      }
+    }
+  } catch (e) {
+    // Fallback silencioso caso diretório não exista
+  }
+
+  for (const item of buildCatalogoCompleto()) {
+    const code = String(item.codigo_dsa || '').trim().toUpperCase();
+    const url = byCode.get(code);
+    if (url && item.nome) {
+      byName.set(normalizarNomeEmblema(item.nome), url);
+    }
+  }
+
+  _emblemasCache = { byCode, byName };
+  return _emblemasCache;
+}
+
+function resolverEmblemaUrl(codigoDsa, nome) {
+  const { byCode, byName } = getEmblemasCache();
+  if (codigoDsa) {
+    const codeClean = String(codigoDsa).trim().toUpperCase();
+    if (byCode.has(codeClean)) return byCode.get(codeClean);
+  }
+  if (nome) {
+    const norm = normalizarNomeEmblema(nome);
+    if (byName.has(norm)) return byName.get(norm);
+  }
+  return null;
+}
+
 module.exports = {
   catalogoAreas,
   buildCatalogoCompleto,
-  definicoesMestrados
+  definicoesMestrados,
+  resolverEmblemaUrl
 };

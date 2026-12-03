@@ -495,6 +495,35 @@ function isDirectLocalhost(req) {
   return true;
 }
 
+function isLocalNetworkRequest(req) {
+  const h = (req && req.headers) || {};
+  if (
+    h['cf-connecting-ip'] ||
+    h['cf-ray'] ||
+    h['x-forwarded-for'] ||
+    h['x-forwarded-host'] ||
+    h['x-forwarded-proto']
+  ) {
+    return false;
+  }
+  const hostHeader = String(h.host || '').trim().toLowerCase();
+  if (hostHeader.includes('trycloudflare.com') || hostHeader.includes('.loca.lt')) {
+    return false;
+  }
+  if (isLoopbackSocket(req)) return true;
+  const raw = String((req && req.socket && req.socket.remoteAddress) || '').replace(/^::ffff:/, '');
+  if (
+    /^10\./.test(raw) ||
+    /^192\.168\./.test(raw) ||
+    /^172\.(1[6-9]|2\d|3[0-1])\./.test(raw) ||
+    /^f[cd][0-9a-f]{2}:/i.test(raw) ||
+    /^fe80:/i.test(raw)
+  ) {
+    return true;
+  }
+  return false;
+}
+
 function isAllowedMutationOrigin(req) {
   const origin = req && req.headers && req.headers.origin;
   if (!origin) return true;
@@ -935,9 +964,13 @@ function createQrSvg(text, quietZone = 4) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" role="img" aria-label="QR Code de acesso ao sistema" shape-rendering="crispEdges"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${parts.join('')}" fill="#000000"/></svg>`;
 }
 
-function renderQrPage(localUrl) {
-  const safeLocalHtml = escapeHtml(localUrl);
-  const safeLocalJs = JSON.stringify(localUrl).replace(/</g, '\\u003c');
+function renderQrPage(localUrl, { showLocalAlt = true } = {}) {
+  const effectiveLocalUrl = showLocalAlt && localUrl ? localUrl : '';
+  const safeLocalHtml = escapeHtml(effectiveLocalUrl);
+  const safeLocalJs = JSON.stringify(effectiveLocalUrl).replace(/</g, '\\u003c');
+  const localAltSection = effectiveLocalUrl
+    ? `\n    <div class="local-alt">\n      Link alternativo para rede Wi-Fi local: <code>${safeLocalHtml}</code>\n    </div>\n`
+    : '';
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -991,7 +1024,7 @@ function renderQrPage(localUrl) {
       font-size: 0.875rem; width: 100%; box-sizing: border-box;
       text-decoration: none; border: none; cursor: pointer; transition: background 0.15s;
     }
-    .btn:disabled { opacity: 0.65; cursor: wait; }
+    .btn:disabled, .btn-disabled { opacity: 0.6; cursor: wait; }
     .btn-copy { background: #2563eb; color: #ffffff; }
     .btn-copy:hover { background: #1d4ed8; }
     .btn-wpp { background: #047857; color: #ffffff; }
@@ -1036,8 +1069,8 @@ function renderQrPage(localUrl) {
     <button type="button" class="btn btn-retry" id="btnRetry" onclick="reconectarTunel()">Reconectar Túnel</button>
 
     <div class="btn-row">
-      <button type="button" class="btn btn-copy" id="btnCopy" onclick="copiarLink()">Copiar Link</button>
-      <a href="#" target="_blank" rel="noopener" class="btn btn-wpp" id="btnWpp">Enviar pelo WhatsApp</a>
+      <button type="button" class="btn btn-copy" id="btnCopy" onclick="copiarLink()" disabled>Aguardando link...</button>
+      <a href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" class="btn btn-wpp btn-disabled" id="btnWpp" aria-disabled="true" onclick="return abrirWhatsApp(event)">Aguardando link...</a>
     </div>
 
     <div class="info-box">
@@ -1049,25 +1082,57 @@ function renderQrPage(localUrl) {
       </ol>
     </div>
 
-    <div class="local-alt">
-      Link alternativo para rede Wi-Fi local: <code>${safeLocalHtml}</code>
-    </div>
-
-    <a href="/" class="btn btn-back">Voltar ao Sistema no Computador</a>
+${localAltSection}
+    <a href="/" class="btn btn-back">Voltar ao Sistema</a>
   </div>
 
   <script>
     ${createQrSvg.toString()}
 
     let currentPublicUrl = '';
-    const fallbackLocalUrl = ${safeLocalJs};
+    const fallbackLocalUrl = ${safeLocalJs} || (window.location.origin + '/');
     const MAX_POLL_ATTEMPTS = 12;
     let pollAttempts = 0;
     let pollErrors = 0;
     let pollTimer = null;
 
+    function normalizarUrlSistema(rawUrl) {
+      if (!rawUrl) return '';
+      try {
+        const parsed = new URL(rawUrl, window.location.origin);
+        return parsed.origin + '/';
+      } catch (e) {
+        return String(rawUrl).trim();
+      }
+    }
+
+    function montarUrlWhatsApp(urlSistema) {
+      const msgWpp = 'Acesse a Plataforma do Clube de Desbravadores para cadastrar suas especialidades e preencher seu Cartão Virtual:\\n' + urlSistema;
+      return 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msgWpp);
+    }
+
+    function abrirWhatsApp(ev) {
+      if (!currentPublicUrl) {
+        if (ev) ev.preventDefault();
+        const btnWpp = document.getElementById('btnWpp');
+        if (btnWpp) {
+          btnWpp.innerText = 'Aguarde gerar o link...';
+          setTimeout(() => {
+            if (!currentPublicUrl) btnWpp.innerText = 'Aguardando link...';
+          }, 2000);
+        }
+        return false;
+      }
+      const btnWpp = document.getElementById('btnWpp');
+      if (btnWpp) {
+        btnWpp.href = montarUrlWhatsApp(currentPublicUrl);
+      }
+      return true;
+    }
+
     function aplicarUrl(url, isPublic, provedor, erroMsg) {
-      currentPublicUrl = url;
+      const targetUrl = normalizarUrlSistema(url);
+      currentPublicUrl = targetUrl;
       const badge = document.getElementById('statusBadge');
       const notice = document.getElementById('tunnelNotice');
       const btnRetry = document.getElementById('btnRetry');
@@ -1093,15 +1158,25 @@ function renderQrPage(localUrl) {
       btnRetry.disabled = false;
       btnRetry.innerText = 'Reconectar Túnel';
 
-      document.getElementById('urlBox').innerText = url;
+      document.getElementById('urlBox').innerText = targetUrl;
       try {
-        document.getElementById('qrBox').innerHTML = createQrSvg(url);
+        document.getElementById('qrBox').innerHTML = createQrSvg(targetUrl);
       } catch (err) {
         document.getElementById('qrBox').innerHTML = '<div class="qr-loading">Não foi possível gerar o QR Code para este endereço.</div>';
       }
 
-      const msgWpp = 'Acesse a Plataforma do Clube de Desbravadores para cadastrar suas especialidades e preencher seu Cartão Virtual: ' + url;
-      document.getElementById('btnWpp').href = 'https://wa.me/?text=' + encodeURIComponent(msgWpp);
+      const btnCopy = document.getElementById('btnCopy');
+      if (btnCopy) {
+        btnCopy.disabled = false;
+        btnCopy.innerText = 'Copiar Link';
+      }
+      const btnWpp = document.getElementById('btnWpp');
+      if (btnWpp) {
+        btnWpp.href = montarUrlWhatsApp(targetUrl);
+        btnWpp.classList.remove('btn-disabled');
+        btnWpp.setAttribute('aria-disabled', 'false');
+        btnWpp.innerText = 'Enviar pelo WhatsApp';
+      }
     }
 
     async function copiarLink() {
@@ -1204,13 +1279,14 @@ function renderQrPage(localUrl) {
 
 function getTunnelPayload(req, fallbackPort) {
   const port = getActivePort(fallbackPort, req);
+  const allowLocal = isLocalNetworkRequest(req);
   return {
     ativo: tunnelState.ativo,
     status: tunnelState.status,
     url: tunnelState.url,
     provedor: tunnelState.provedor,
     erro: tunnelState.erro,
-    url_local: `http://${getPrimaryIP()}:${port}/`
+    url_local: allowLocal ? `http://${getPrimaryIP()}:${port}/` : null
   };
 }
 
@@ -1755,7 +1831,8 @@ function createRequestHandler(options = {}) {
 
       if (pathname === '/qrcode') {
         const activePort = getActivePort(fallbackPort, req);
-        const mobileUrl = `http://${getPrimaryIP()}:${activePort}/`;
+        const allowLocal = isLocalNetworkRequest(req);
+        const mobileUrl = allowLocal ? `http://${getPrimaryIP()}:${activePort}/` : '';
         res.writeHead(200, {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': 'no-store',
@@ -1765,7 +1842,7 @@ function createRequestHandler(options = {}) {
         if (method === 'HEAD') {
           res.end();
         } else {
-          res.end(renderQrPage(mobileUrl));
+          res.end(renderQrPage(mobileUrl, { showLocalAlt: allowLocal }));
         }
         return;
       }
@@ -1970,6 +2047,8 @@ function createRequestHandler(options = {}) {
         }
         if (initialPolicy.isAuthRequiredDoc || canonicalPolicy.isAuthRequiredDoc) {
           headers['Cache-Control'] = 'no-store';
+        } else if (canonicalLower.startsWith('/assets/emblemas/')) {
+          headers['Cache-Control'] = 'public, max-age=86400';
         }
 
         res.writeHead(200, headers);
