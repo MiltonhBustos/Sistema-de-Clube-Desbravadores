@@ -194,6 +194,8 @@
     }
     .form-input {
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--slate-300);
       border-radius: var(--radius);
@@ -201,6 +203,11 @@
       color: var(--slate-900);
       background: var(--white);
       transition: border-color 0.15s;
+    }
+    input[type="date"].form-input {
+      display: block;
+      -webkit-appearance: none;
+      appearance: none;
     }
     .form-input:focus {
       border-color: var(--blue-600);
