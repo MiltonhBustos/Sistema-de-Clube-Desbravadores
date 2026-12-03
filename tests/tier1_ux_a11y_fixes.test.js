@@ -115,5 +115,9 @@ describe('Tier 1 — Regressao UX, Acessibilidade, Datas BR e Privacidade /qrcod
     assert.ok(qr.body.includes('https://api.whatsapp.com/send?text='), 'Deve usar URL oficial api.whatsapp.com/send?text=');
     assert.ok(qr.body.includes('function normalizarUrlSistema('), 'Deve normalizar a URL raiz do sistema');
     assert.ok(qr.body.includes('function abrirWhatsApp('), 'Deve validar se a URL ja esta pronta antes de abrir o WhatsApp');
+
+    const scriptMatch = qr.body.match(/<script>([\s\S]*?)<\/script>/);
+    assert.ok(scriptMatch, 'Pagina /qrcode deve conter bloco <script>');
+    assert.doesNotThrow(() => new Function(scriptMatch[1]), 'Script inline de /qrcode deve compilar sem SyntaxError');
   });
 });

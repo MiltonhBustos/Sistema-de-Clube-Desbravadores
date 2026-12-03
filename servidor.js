@@ -1107,7 +1107,7 @@ ${localAltSection}
     }
 
     function montarUrlWhatsApp(urlSistema) {
-      const msgWpp = 'Acesse a Plataforma do Clube de Desbravadores para cadastrar suas especialidades e preencher seu Cartão Virtual:\n' + urlSistema;
+      const msgWpp = 'Acesse a Plataforma do Clube de Desbravadores para cadastrar suas especialidades e preencher seu Cartão Virtual:\\n' + urlSistema;
       return 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msgWpp);
     }
 
